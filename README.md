@@ -8,6 +8,27 @@ Built for the Relate by Neo4j Hackathon, theme **"Context, Connected"**.
 
 ---
 
+## Use case
+
+Financial models live in Excel, and their logic is hidden in thousands of formula references. When a valuation looks wrong, an analyst has to click through cells one at a time to find out why. A typed-over number in a formula row or a broken copy-paste can quietly change the headline figure, and nobody sees the chain that carries it there.
+
+FormulaGraph makes that chain explicit. It answers three questions from the graph: *why is this number X?*, *what changes if I change Y?*, and *where is this model fragile?*
+
+The relationships that matter:
+
+- **Cell → cell (`FEEDS_INTO`):** every formula reference, from precedent to dependent. This is the core of root-cause and impact analysis.
+- **Assumption → metric (`IMPACTS`):** which inputs reach which KPIs, stored at ingest so ranking queries stay cheap.
+- **Cell → formula pattern (`COMPUTED_BY`):** groups copy-pasted formulas, so a cell that breaks the pattern stands out.
+- **Cell → range → cell (`REFERENCES`, `INCLUDES`):** ranges such as `SUM(B2:B40)` as first-class nodes.
+- **Cell → sheet (`LOCATED_IN`)** and **workbook → sheet (`CONTAINS`):** structure, including hidden sheets.
+- **Risk → cell (`FLAGS`):** findings from the Cypher risk detectors, weighted by how many cells each flagged cell reaches downstream.
+
+## How it uses Relate
+
+- **Mode:** single file, `backend/data/formulagraph.rl`, opened with `relate.connect(path)` in `backend/app/graph_store.py`.
+- **Why this mode:** it needs no database server, so judges can clone and run with only Python and Node. The graph sits next to the uploaded spreadsheets and survives restarts. One file is easy to commit, inspect, back up or reset. It also fits the single-process FastAPI app, which writes to Relate from one worker thread. In-memory mode would lose the graph on every restart. A directory store would also persist, but one file is simpler to ship in the repo.
+- **What the graph models:** a workbook as a dependency graph. Cells, sheets, formula patterns, ranges and risk findings are nodes; formula references are `FEEDS_INTO` edges (full schema below). Every trace, explanation, what-if, risk scan and console query runs as Cypher against this file. The in-memory model is used only to recalculate formula values.
+
 ## What it does
 
 | Feature | How the graph is used |
@@ -26,7 +47,7 @@ Risks detected: circular references, hardcoded constants (grouped by formula pat
 
 ---
 
-## Quick start
+## Setup and run
 
 Requirements: Python 3.10+ and Node 18+. You don't need Docker or a database server. Relate runs inside the Python process.
 
@@ -59,6 +80,33 @@ cd backend
 python -m pytest -q
 ```
 
+First result: open http://localhost:5173. The shipped store already holds the demo workbook, so the model map appears without uploading anything. Ask *"Why is valuation $12.6M?"* in the Analyst tab, or run a query in the Cypher tab. With an empty store, the landing page offers **Try the demo model** (ingests `samples/startup_valuation.xlsx`) or an `.xlsx` upload.
+
+---
+
+## Where the data lives
+
+| Path | Contents |
+|---|---|
+| `backend/data/formulagraph.rl` | The persistent Relate store (single file). It ships with the demo workbook ingested: 519 cells and 1,071 links. |
+| `backend/data/uploads/` | The spreadsheets that were ingested, kept so what-if can recalculate them. |
+| `samples/startup_valuation.xlsx` | The demo workbook, built by `backend/scripts/make_demo.py`. |
+
+To inspect the store without the UI, stop the backend first (Relate allows one writer) and run:
+
+```python
+# from the repo root, with the backend venv active
+import relate
+conn = relate.connect("backend/data/formulagraph.rl")
+rows = conn.execute("MATCH (:Cell)-[r:FEEDS_INTO]->(:Cell) RETURN count(r) AS links").fetchall()
+print([r.data() for r in rows])
+conn.close()
+```
+
+While the app is running, the Cypher tab in the UI runs read-only queries against the same file.
+
+Override the locations with `FG_DB_PATH` (store file) or `FG_DATA_DIR` (store and uploads).
+
 ---
 
 ## Architecture
@@ -83,7 +131,7 @@ python -m pytest -q
                     └─────────────────────────────────┘
 ```
 
-**Relate mode: single file.** The graph lives in one embedded Relate file, `backend/data/formulagraph.rl`, opened with `relate.connect(path)` in `backend/app/graph_store.py`. The repo ships this store with the demo workbook already ingested (519 cells, 1,071 links), plus its source spreadsheet in `backend/data/uploads/`, so a fresh clone opens straight into the demo graph. A single file means no database server to deploy, the graph sits next to the uploaded spreadsheets and survives restarts, and it is easy to back up, reset or hand over. It also fits the single-process FastAPI app, which writes to Relate from one worker thread. Override the location with `FG_DB_PATH`.
+Relate mode and store location are covered in [How it uses Relate](#how-it-uses-relate) and [Where the data lives](#where-the-data-lives).
 
 Design decisions:
 
@@ -122,7 +170,8 @@ RelateAI/
 │       └── components/      GraphView, Sidebar, AnalystPanel, Inspector,
 │                            CypherConsole, Chain, Markdown, Landing
 ├── samples/startup_valuation.xlsx
-└── docs/                    DEMO_SCRIPT.md, DEVPOST.md, WIREFRAMES.md
+├── docs/                    DEMO_SCRIPT.md, DEVPOST.md, WIREFRAMES.md
+└── LICENSE                  Apache-2.0
 ```
 
 ---
@@ -227,4 +276,4 @@ Cell keys look like `Assumptions!B4` or `P&L!S5`.
 
 ## License
 
-Apache-2.0 (matches Relate).
+Apache-2.0 (matches Relate). See [LICENSE](LICENSE).
