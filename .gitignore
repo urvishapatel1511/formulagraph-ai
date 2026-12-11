@@ -2,10 +2,16 @@
 __pycache__/
 *.pyc
 .pytest_cache/
-backend/data/
+# Relate store: keep the demo graph (and its source workbook) in the repo, ignore everything else.
+backend/data/*
+!backend/data/formulagraph.rl
+!backend/data/uploads/
+backend/data/uploads/*
+!backend/data/uploads/startup-valuation-4009bd.xlsx
 backend/.env
 frontend/node_modules/
 frontend/dist/
 .out.txt
 *.tsbuildinfo
 frontend/scripts/snap.mjs
+video/out/

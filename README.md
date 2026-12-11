@@ -79,9 +79,11 @@ python -m pytest -q
  └───────────────────────────────────┬──────────────────────────────────────────┘
                                      │ in-process
                     ┌────────────────┴────────────────┐
-                    │ Relate (embedded, Cypher 25)    │  data/formulagraph.rl
+                    │ Relate (embedded, Cypher 25)    │  backend/data/formulagraph.rl
                     └─────────────────────────────────┘
 ```
+
+**Relate mode: single file.** The graph lives in one embedded Relate file, `backend/data/formulagraph.rl`, opened with `relate.connect(path)` in `backend/app/graph_store.py`. The repo ships this store with the demo workbook already ingested (519 cells, 1,071 links), plus its source spreadsheet in `backend/data/uploads/`, so a fresh clone opens straight into the demo graph. A single file means no database server to deploy, the graph sits next to the uploaded spreadsheets and survives restarts, and it is easy to back up, reset or hand over. It also fits the single-process FastAPI app, which writes to Relate from one worker thread. Override the location with `FG_DB_PATH`.
 
 Design decisions:
 
