@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+backend/data/
+backend/.env
+frontend/node_modules/
+frontend/dist/
+.out.txt
+*.tsbuildinfo
+frontend/scripts/snap.mjs
