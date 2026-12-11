@@ -18,7 +18,7 @@ Record at 1920×1080, browser zoom 100%, demo workbook freshly loaded.
 | 0:45–1:10 | Screen | Click "Why is valuation $12M?". Graph reveals upstream level by level; cyan path lights up; chain timeline in the panel. | "Now ask why. The analyst doesn't read the spreadsheet, it traverses it: growth, MRR, revenue, gross profit, EBITDA, free cash flow, terminal value, valuation. A 10% change in growth moves valuation 41%, and this number sits on three circular references." | AI + connected context |
 | 1:10–1:28 | Screen | Click "What happens if Monthly Revenue Growth drops to 6%?". Downstream path and KPI deltas. | "What if growth drops to 6%? 415 cells on four sheets change, we recalculate only those, and enterprise value falls 79%." | Usefulness, completeness |
 | 1:28–1:42 | Screen | Expand "Cypher run in Relate" under the answer; then Cypher tab → "Shortest path input → KPI" → Run. | "Nothing is guessed. Every answer shows the Cypher it ran in Relate. The language model only rewords facts the graph produced." | Use of AI (trustworthy), Relate |
-| 1:42–1:50 | HyperFrames card | Logo, tagline, GitHub URL, "Built on Relate by Neo4j". | "FormulaGraph AI. Context, connected, for the spreadsheets that run every business." | Clarity |
+| 1:42–1:50 | HyperFrames card | Logo, tagline, github.com/urvishapatel1511/formulagraph-ai, "Built on Relate by Neo4j". | "FormulaGraph AI. Context, connected, for the spreadsheets that run every business." | Clarity |
 
 ## Production notes
 

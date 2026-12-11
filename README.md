@@ -31,6 +31,9 @@ Risks detected: circular references, hardcoded constants (grouped by formula pat
 Requirements: Python 3.10+ and Node 18+. You don't need Docker or a database server. Relate runs inside the Python process.
 
 ```powershell
+git clone https://github.com/urvishapatel1511/formulagraph-ai.git
+cd formulagraph-ai
+
 # backend
 cd backend
 python -m venv .venv

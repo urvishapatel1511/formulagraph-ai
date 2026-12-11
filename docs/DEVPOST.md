@@ -42,5 +42,9 @@ Relationships carry the context. A cell's value is easy to read. What it depends
 ## What's next
 VLOOKUP/XLOOKUP evaluation, workbook version diffs ("what changed and what did it impact?"), an MCP server so agents can call `explain_cell` and `impact_of`, and an Excel add-in pane.
 
+## Links
+- Code: https://github.com/urvishapatel1511/formulagraph-ai
+- Demo video: (add the YouTube link)
+
 ## Built with
 python, fastapi, openpyxl, relate (neo4j), cypher, react, typescript, tailwindcss, cytoscape.js, gemini, openai
