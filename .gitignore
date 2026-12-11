@@ -15,3 +15,14 @@ frontend/dist/
 *.tsbuildinfo
 frontend/scripts/snap.mjs
 video/out/
+# Demo film: keep the HyperFrames source and scripts, not renders, caches or logs.
+video/inspect/
+video/film/.hyperframes/
+video/film/renders/
+video/film/node_modules/
+video/*.txt
+video/inspect_store.ps1
+video/commit_store.ps1
+video/commit_all.ps1
+docs/gallery/*.txt
+docs/thumbnails/*.txt

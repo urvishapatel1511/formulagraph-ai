@@ -1,0 +1,10 @@
+{
+  "name": "formulagraph-film",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes hyperframes@0.10.34 preview",
+    "check": "npx --yes hyperframes@0.10.34 check",
+    "render": "npx --yes hyperframes@0.10.34 render"
+  }
+}

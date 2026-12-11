@@ -1,0 +1,163 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: Inter, sans-serif; color: #f8fafc; }
+    #hook-dots {
+      position: absolute; inset: 0;
+      background-image: radial-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    #hook-world { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+    #hook-kicker {
+      position: absolute; left: 0; right: 0; top: 380px; text-align: center;
+      font-size: 30px; font-weight: 700; letter-spacing: 0.22em; color: #67e8f9; opacity: 0;
+    }
+    #hook-num {
+      position: absolute; left: 0; right: 0; top: 430px; text-align: center;
+      font-size: 200px; font-weight: 900; letter-spacing: -0.04em; line-height: 1; opacity: 0;
+      font-variant-numeric: tabular-nums;
+    }
+    #hook-num-wrap { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 960px 540px; }
+    #hook-sheet {
+      position: absolute; left: 260px; top: 390px; width: 1400px; height: 480px;
+      border-radius: 18px; overflow: hidden; background: #0b1222;
+      border: 1px solid #1e293b; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6); opacity: 0;
+      filter: blur(10px);
+    }
+    .hook-tabbar {
+      position: absolute; left: 0; top: 0; width: 1400px; height: 60px; background: #0f172a;
+      border-bottom: 1px solid #1e293b; display: flex; align-items: center; gap: 14px; padding: 0 24px;
+      font-size: 26px; color: #94a3b8;
+    }
+    .hook-tabbar b { color: #e2e8f0; font-weight: 600; }
+    .hook-tabbar .dot { width: 12px; height: 12px; border-radius: 6px; background: #34d399; }
+    .hook-cell {
+      position: absolute; height: 90px; display: flex; align-items: center; justify-content: flex-end;
+      padding: 0 22px; font-size: 28px; font-variant-numeric: tabular-nums; color: #cbd5e1;
+      border-right: 1px solid #172036; border-bottom: 1px solid #172036;
+    }
+    .hook-cell.lbl { justify-content: flex-start; color: #e2e8f0; font-weight: 600; }
+    .hook-cell.hd { height: 60px; justify-content: center; font-size: 24px; color: #64748b; font-weight: 600; letter-spacing: 0.04em; background: #0d1528; }
+    .hook-cell .f, .hook-cell .v { position: absolute; right: 22px; }
+    .hook-cell .f { font-family: "JetBrains Mono", monospace; font-size: 25px; color: #94a3b8; opacity: 0; }
+    #hook-s5-bg { position: absolute; left: 764px; top: 300px; width: 212px; height: 90px; background: rgba(244, 63, 94, 0.16); box-shadow: inset 0 0 0 3px #f43f5e; opacity: 0; }
+    #hook-s-col { position: absolute; left: 764px; top: 60px; width: 212px; height: 420px; background: rgba(34, 211, 238, 0.06); box-shadow: inset 0 0 0 2px rgba(34, 211, 238, 0.45); opacity: 0; }
+    #hook-links { position: absolute; left: 0; top: 0; width: 1400px; height: 480px; }
+    #hook-links path { fill: none; stroke: #22d3ee; stroke-width: 2.5; stroke-dasharray: 260; stroke-dashoffset: 260; opacity: 0.85; }
+    .hook-chip {
+      position: absolute; padding: 12px 26px; border-radius: 999px; font-size: 30px; font-weight: 700;
+      background: rgba(15, 23, 42, 0.92); border: 1px solid rgba(103, 232, 249, 0.45); color: #ecfeff; opacity: 0;
+    }
+    #hook-tag {
+      position: absolute; left: 764px; top: 400px; width: 300px; padding: 10px 16px; border-radius: 12px;
+      background: #f43f5e; color: #fff; font-size: 22px; font-weight: 700; font-family: "JetBrains Mono", monospace; opacity: 0;
+    }
+    #hook-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 40%, rgba(2, 6, 23, 0.85)); opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1920" data-height="1080">
+    <div id="hook-dots"></div>
+    <div id="hook-world" data-layout-allow-overflow>
+      <div id="hook-num-wrap">
+        <div id="hook-kicker">A STARTUP VALUATION</div>
+        <div id="hook-num">$0.00M</div>
+      </div>
+      <div id="hook-sheet" data-layout-allow-overflow>
+        <div class="hook-tabbar" data-layout-ignore><span class="dot"></span><b>startup_valuation.xlsx</b> · P&amp;L sheet · months 16–20</div>
+        <!-- header row -->
+        <div class="hook-cell hd lbl" style="left:0;top:60px;width:340px"></div>
+        <div class="hook-cell hd" data-layout-ignore style="left:340px;top:60px;width:212px">Q · M16</div>
+        <div class="hook-cell hd" data-layout-ignore style="left:552px;top:60px;width:212px">R · M17</div>
+        <div class="hook-cell hd" data-layout-ignore id="hook-hd-s" style="left:764px;top:60px;width:212px">S · M18</div>
+        <div class="hook-cell hd" data-layout-ignore style="left:976px;top:60px;width:212px">T · M19</div>
+        <div class="hook-cell hd" data-layout-ignore style="left:1188px;top:60px;width:212px">U · M20</div>
+        <!-- Revenue (row 3) -->
+        <div class="hook-cell lbl" style="left:0;top:120px;width:340px">3 · Revenue</div>
+        <div class="hook-cell" style="left:340px;top:120px;width:212px">360,058</div>
+        <div class="hook-cell" style="left:552px;top:120px;width:212px">383,461</div>
+        <div class="hook-cell" style="left:764px;top:120px;width:212px">408,386</div>
+        <div class="hook-cell" style="left:976px;top:120px;width:212px">434,932</div>
+        <div class="hook-cell" style="left:1188px;top:120px;width:212px">463,202</div>
+        <!-- COGS (row 4) -->
+        <div class="hook-cell lbl" style="left:0;top:210px;width:340px">4 · COGS</div>
+        <div class="hook-cell" style="left:340px;top:210px;width:212px">79,213</div>
+        <div class="hook-cell" style="left:552px;top:210px;width:212px">84,362</div>
+        <div class="hook-cell" style="left:764px;top:210px;width:212px">89,845</div>
+        <div class="hook-cell" style="left:976px;top:210px;width:212px">95,685</div>
+        <div class="hook-cell" style="left:1188px;top:210px;width:212px">101,904</div>
+        <!-- Gross Profit (row 5) -->
+        <div class="hook-cell lbl" style="left:0;top:300px;width:340px">5 · Gross Profit</div>
+        <div class="hook-cell" style="left:340px;top:300px;width:212px"><span class="v hook-gv">280,845</span><span class="f hook-gf">=Q3-Q4</span></div>
+        <div class="hook-cell" style="left:552px;top:300px;width:212px"><span class="v hook-gv">299,100</span><span class="f hook-gf">=R3-R4</span></div>
+        <div id="hook-s5-bg"></div>
+        <div class="hook-cell" style="left:764px;top:300px;width:212px"><span class="v" id="hook-s5v">498,232</span><span class="f" id="hook-s5f" style="color:#fda4af;font-weight:700">=S3+S4</span></div>
+        <div class="hook-cell" style="left:976px;top:300px;width:212px"><span class="v hook-gv">339,247</span><span class="f hook-gf">=T3-T4</span></div>
+        <div class="hook-cell" style="left:1188px;top:300px;width:212px"><span class="v hook-gv">361,298</span><span class="f hook-gf">=U3-U4</span></div>
+        <!-- EBITDA (row 11) -->
+        <div class="hook-cell lbl" style="left:0;top:390px;width:340px">11 · EBITDA</div>
+        <div class="hook-cell" style="left:340px;top:390px;width:212px">47,833</div>
+        <div class="hook-cell" style="left:552px;top:390px;width:212px">56,808</div>
+        <div class="hook-cell" style="left:764px;top:390px;width:212px">246,354</div>
+        <div class="hook-cell" style="left:976px;top:390px;width:212px">77,460</div>
+        <div class="hook-cell" style="left:1188px;top:390px;width:212px">89,257</div>
+        <div id="hook-s-col"></div>
+        <svg id="hook-links" viewBox="0 0 1400 480">
+          <path d="M 520 168 Q 545 255 520 342" /><path d="M 732 168 Q 757 255 732 342" /><path d="M 944 168 Q 969 255 944 342" /><path d="M 1156 168 Q 1181 255 1156 342" /><path d="M 1368 168 Q 1393 255 1368 342" />
+          <path d="M 372 168 Q 352 212 372 256" /><path d="M 584 168 Q 564 212 584 256" /><path d="M 796 168 Q 776 212 796 256" /><path d="M 1008 168 Q 988 212 1008 256" /><path d="M 1220 168 Q 1200 212 1220 256" />
+          <path d="M 372 345 Q 352 390 372 434" /><path d="M 584 345 Q 564 390 584 434" /><path d="M 796 345 Q 776 390 796 434" /><path d="M 1008 345 Q 988 390 1008 434" /><path d="M 1220 345 Q 1200 390 1220 434" />
+        </svg>
+        <div id="hook-tag" data-layout-allow-overlap>should be =S3-S4</div>
+      </div>
+      <div class="hook-chip" id="hook-chip-cells" style="left:260px;top:300px">519 cells</div>
+      <div class="hook-chip" id="hook-chip-links" style="left:500px;top:300px">1,071 links</div>
+    </div>
+    <div id="hook-vignette" data-layout-allow-occlusion></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const num = document.getElementById("hook-num");
+      const counter = { v: 0 };
+      tl.set("#hook-world", { x: 0, y: 0, scale: 1 }, 0);
+      tl.set("#hook-num-wrap", { y: 0, scale: 1 }, 0);
+      tl.set(".hook-chip", { y: 12 }, 0);
+      tl.set("#hook-tag", { y: -8 }, 0);
+
+      // n01 at 0.6: "This startup is valued at twelve and a half million dollars."
+      tl.set("#hook-kicker", { opacity: 1 }, 0);
+      tl.to(num, { opacity: 1, duration: 0.2, ease: "power2.out" }, 1.3);
+      tl.to(counter, {
+        v: 12.55, duration: 0.85, ease: "expo.out",
+        onUpdate: () => { num.textContent = "$" + counter.v.toFixed(2) + "M"; },
+      }, 1.3);
+
+      // n02 at 4.8: "...one spreadsheet: 519 cells, and over a thousand hidden links."
+      tl.to("#hook-kicker", { opacity: 0, duration: 0.25, ease: "power2.in" }, 5.2);
+      tl.to("#hook-num-wrap", { y: -330, scale: 0.55, duration: 0.8, ease: "power3.inOut" }, 5.2);
+      tl.to("#hook-sheet", { opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "power2.out" }, 5.8);
+      tl.to("#hook-chip-cells", { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 7.6);
+      tl.to("#hook-links path", { strokeDashoffset: 0, duration: 0.7, ease: "power2.out", stagger: 0.05 }, 9.0);
+      tl.to("#hook-chip-links", { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 9.6);
+
+      // n03 at 11.2: "In month eighteen, one formula adds costs instead of subtracting them. Nobody notices."
+      tl.to(".hook-chip", { opacity: 0, duration: 0.25, ease: "power2.in" }, 11.2);
+      tl.to("#hook-links path", { opacity: 0.18, duration: 0.4 }, 11.2);
+      // Push into column S (rows 3–5 plus the tag, centred near stage 1130, 680).
+      tl.to("#hook-world", { x: 960 - 1.75 * 1130, y: 540 - 1.75 * 680, scale: 1.75, duration: 1.0, ease: "power2.inOut" }, 11.4);
+      tl.to("#hook-s-col", { opacity: 1, duration: 0.4 }, 11.8);
+      tl.to("#hook-s5v", { opacity: 0, duration: 0.15 }, 13.1);
+      tl.to("#hook-s5f", { opacity: 1, duration: 0.15 }, 13.15);
+      tl.to("#hook-s5-bg", { opacity: 1, duration: 0.2 }, 13.15);
+      tl.to(".hook-gv", { opacity: 0, duration: 0.2 }, 13.6);
+      tl.to(".hook-gf", { opacity: 1, duration: 0.2, stagger: 0.06 }, 13.65);
+      tl.to("#hook-tag", { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 14.3);
+      // "Nobody notices": the error blends back into the numbers.
+      tl.to(["#hook-tag", "#hook-s5-bg", "#hook-s-col"], { opacity: 0, duration: 0.6, ease: "power2.inOut" }, 15.5);
+      tl.to(["#hook-s5f", ".hook-gf"], { opacity: 0, duration: 0.4 }, 15.6);
+      tl.to(["#hook-s5v", ".hook-gv"], { opacity: 1, duration: 0.4 }, 15.7);
+      tl.to("#hook-world", { x: 0, y: -120, scale: 1.05, duration: 1.4, ease: "power2.inOut" }, 15.6);
+      tl.to("#hook-vignette", { opacity: 1, duration: 1.2 }, 15.8);
+      tl.to("#hook-world", { opacity: 0, filter: "blur(8px)", duration: 0.25, ease: "power2.in" }, 17.3);
+
+      window.__timelines["hook"] = tl;
+    })();
+  </script>
+</template>

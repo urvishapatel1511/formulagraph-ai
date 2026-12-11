@@ -1,0 +1,122 @@
+{
+ "P&L!Q3": {
+  "label": "Revenue [M16]",
+  "value": 360057.7409188715,
+  "formula": "=Revenue!Q4",
+  "fmt": "#,##0"
+ },
+ "P&L!Q4": {
+  "label": "COGS [M16]",
+  "value": 79212.70300215171,
+  "formula": "=Q3*(1-Assumptions!$B$5)",
+  "fmt": "#,##0"
+ },
+ "P&L!Q5": {
+  "label": "Gross Profit [M16]",
+  "value": 280845.0379167198,
+  "formula": "=Q3-Q4",
+  "fmt": "#,##0"
+ },
+ "P&L!Q11": {
+  "label": "EBITDA [M16]",
+  "value": 47833.48973294551,
+  "formula": "=Q5-Q10",
+  "fmt": "#,##0"
+ },
+ "P&L!R3": {
+  "label": "Revenue [M17]",
+  "value": 383461.49407859816,
+  "formula": "=Revenue!R4",
+  "fmt": "#,##0"
+ },
+ "P&L!R4": {
+  "label": "COGS [M17]",
+  "value": 84361.52869729158,
+  "formula": "=R3*(1-Assumptions!$B$5)",
+  "fmt": "#,##0"
+ },
+ "P&L!R5": {
+  "label": "Gross Profit [M17]",
+  "value": 299099.9653813066,
+  "formula": "=R3-R4",
+  "fmt": "#,##0"
+ },
+ "P&L!R11": {
+  "label": "EBITDA [M17]",
+  "value": 56807.66656558696,
+  "formula": "=R5-R10",
+  "fmt": "#,##0"
+ },
+ "P&L!S3": {
+  "label": "Revenue [M18]",
+  "value": 408386.4911937071,
+  "formula": "=Revenue!S4",
+  "fmt": "#,##0"
+ },
+ "P&L!S4": {
+  "label": "COGS [M18]",
+  "value": 89845.02806261556,
+  "formula": "=S3*(1-Assumptions!$B$5)",
+  "fmt": "#,##0"
+ },
+ "P&L!S5": {
+  "label": "Gross Profit [M18]",
+  "value": 498231.51925632264,
+  "formula": "=S3+S4",
+  "fmt": "#,##0"
+ },
+ "P&L!S11": {
+  "label": "EBITDA [M18]",
+  "value": 246354.22101758124,
+  "formula": "=S5-S10",
+  "fmt": "#,##0"
+ },
+ "P&L!T3": {
+  "label": "Revenue [M19]",
+  "value": 434931.61312129814,
+  "formula": "=Revenue!T4",
+  "fmt": "#,##0"
+ },
+ "P&L!T4": {
+  "label": "COGS [M19]",
+  "value": 95684.95488668558,
+  "formula": "=T3*(1-Assumptions!$B$5)",
+  "fmt": "#,##0"
+ },
+ "P&L!T5": {
+  "label": "Gross Profit [M19]",
+  "value": 339246.65823461255,
+  "formula": "=T3-T4",
+  "fmt": "#,##0"
+ },
+ "P&L!T11": {
+  "label": "EBITDA [M19]",
+  "value": 77460.33561035292,
+  "formula": "=T5-T10",
+  "fmt": "#,##0"
+ },
+ "P&L!U3": {
+  "label": "Revenue [M20]",
+  "value": 463202.1679741826,
+  "formula": "=Revenue!U4",
+  "fmt": "#,##0"
+ },
+ "P&L!U4": {
+  "label": "COGS [M20]",
+  "value": 101904.47695432015,
+  "formula": "=U3*(1-Assumptions!$B$5)",
+  "fmt": "#,##0"
+ },
+ "P&L!U5": {
+  "label": "Gross Profit [M20]",
+  "value": 361297.6910198624,
+  "formula": "=U3-U4",
+  "fmt": "#,##0"
+ },
+ "P&L!U11": {
+  "label": "EBITDA [M20]",
+  "value": 89257.25742502592,
+  "formula": "=U5-U10",
+  "fmt": "#,##0"
+ }
+}

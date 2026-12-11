@@ -1,0 +1,16 @@
+[
+  { "id": "n01", "say": "This startup is valued at twelve and a half million dollars." },
+  { "id": "n02", "say": "That number comes from one spreadsheet: five hundred nineteen cells, and over a thousand hidden links." },
+  { "id": "n03", "say": "In month eighteen, one formula adds costs instead of subtracting them. Nobody notices." },
+  { "id": "n04", "say": "Excel shows you one formula at a time. But a spreadsheet is really a graph." },
+  { "id": "n05", "say": "FormulaGraph AI builds that graph in Relate, Neo4j's embedded graph database." },
+  { "id": "n06", "say": "Load the model, and in under two seconds, every cell becomes a node, and every reference becomes an edge." },
+  { "id": "n07", "say": "Graph queries then score the model's health: thirty-three out of a hundred, with thirteen issues found." },
+  { "id": "n08", "say": "Here is that bug. Gross Profit in month eighteen adds instead of subtracts, and it contaminates twenty-one cells downstream." },
+  { "id": "n09", "say": "Now ask: why is valuation twelve and a half million? The analyst walks the graph upstream, from growth, to revenue, profit, cash flow, and valuation." },
+  { "id": "n10", "say": "Then it ranks every input. Ten percent more growth means forty-one percent more value." },
+  { "id": "n11", "say": "What if growth drops to six percent? It walks downstream, recalculates four hundred fifteen cells, and enterprise value falls seventy-nine percent." },
+  { "id": "n12", "say": "Nothing is guessed. Every answer shows the exact Cypher it ran in Relate, and you can query the graph yourself." },
+  { "id": "n13", "say": "Under the hood: parse the workbook, store it as a graph in Relate, and answer every question with a Cypher traversal." },
+  { "id": "n14", "say": "FormulaGraph AI. See the hidden graph inside every spreadsheet." }
+]

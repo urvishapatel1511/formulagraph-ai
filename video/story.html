@@ -1,0 +1,233 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<!-- Seekable story scenes: the recorder calls window.__seek(sceneId, t, duration) for every frame,
+     so each frame is drawn exactly (no CSS timers, nothing depends on real time). -->
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #050816; color: #e2e8f0;
+    font-family: "Segoe UI", Inter, system-ui, sans-serif; }
+  body { background-image: radial-gradient(rgb(30 41 59 / .85) 1.2px, transparent 1.2px); background-size: 32px 32px; }
+  .glow { position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse at 50% 18%, rgba(34,211,238,.15), transparent 55%),
+                radial-gradient(ellipse at 88% 92%, rgba(52,211,153,.09), transparent 50%); }
+  .scene { position: absolute; inset: 0; display: none; padding: 110px 140px; transform-origin: 50% 45%; }
+  .center { flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0; }
+  [data-at] { opacity: 0; }
+  .label { font-size: 26px; letter-spacing: .32em; font-weight: 600; color: #67e8f9; }
+  h1 { font-size: 100px; line-height: 1.02; margin: 18px 0 0; letter-spacing: -2.5px; font-weight: 700; }
+  h2 { font-size: 44px; font-weight: 500; color: #94a3b8; margin: 22px 0 0; line-height: 1.3; }
+  .grad { background: linear-gradient(90deg, #fcd34d, #67e8f9, #6ee7b7); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .mono { font-family: Consolas, "Cascadia Code", monospace; }
+
+  /* problem */
+  .big { font-size: 200px; font-weight: 800; letter-spacing: -6px; line-height: 1; margin-top: 14px; }
+  .big small { font-size: 40px; letter-spacing: 0; font-weight: 500; color: #94a3b8; margin-left: 20px; }
+  .stat { font-size: 42px; color: #cbd5e1; margin-top: 36px; line-height: 1.35; }
+  .stat b { color: #67e8f9; }
+  .quiet { font-size: 72px; font-weight: 800; margin-top: 64px; color: #fda4af; }
+  .sheet { position: absolute; right: 130px; top: 160px; width: 840px; height: 580px; border-radius: 22px;
+    background: rgba(15,23,42,.78); border: 1px solid #334155; padding: 26px; box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+  .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 7px; position: relative; z-index: 1; }
+  .cell { height: 35px; border-radius: 6px; background: #1e293b; }
+  .cell.f { background: #0c4a6e; } .cell.a { background: #78350f; } .cell.bad { background: #e11d48; }
+  .links { position: absolute; left: 26px; top: 26px; width: 788px; height: 528px; z-index: 2; }
+  .links line { stroke: rgba(103,232,249,.5); stroke-width: 1.6; stroke-dasharray: 1000; }
+  .callout { position: absolute; right: 170px; top: 780px; font-size: 34px; padding: 18px 28px; border-radius: 16px;
+    background: rgba(244,63,94,.13); border: 1px solid rgba(244,63,94,.55); color: #fecdd3; }
+
+  /* insight */
+  .two { display: grid; grid-template-columns: 1fr 1.45fr; gap: 70px; margin-top: 56px; height: 600px; }
+  .panel { border: 1px solid #334155; border-radius: 24px; background: rgba(15,23,42,.65); position: relative; overflow: hidden; }
+  .panel .cap { position: absolute; top: 24px; left: 30px; font-size: 30px; color: #94a3b8; }
+  .hop { position: absolute; top: 250px; left: 60px; display: flex; align-items: center; gap: 30px; font-size: 38px; }
+  .box { padding: 22px 32px; border-radius: 14px; background: #1e293b; border: 1px solid #475569; }
+  .arrow { width: 130px; height: 5px; background: #f59e0b; position: relative; }
+  .arrow::after { content: ""; position: absolute; right: -6px; top: -9px; border: 12px solid transparent; border-left-color: #f59e0b; }
+  .q { position: absolute; bottom: 56px; left: 60px; font-size: 32px; color: #64748b; }
+  #g { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #g line { stroke: #475569; stroke-width: 3; }
+  .punch { font-size: 88px; font-weight: 800; margin-top: 46px; text-align: center; }
+
+  /* solution */
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 80px; width: 1640px; }
+  .tile { border-radius: 26px; padding: 42px; background: rgba(15,23,42,.8); border: 1px solid #334155; text-align: left; }
+  .tile .ic { width: 80px; height: 80px; border-radius: 20px; display: grid; place-items: center; font-size: 46px; font-weight: 700; margin-bottom: 26px; }
+  .tile h3 { font-size: 46px; margin: 0; }
+  .tile p { font-size: 31px; color: #94a3b8; margin: 14px 0 0; line-height: 1.38; }
+
+  /* how */
+  .pipe { display: flex; align-items: center; justify-content: center; margin-top: 110px; }
+  .step { width: 280px; height: 240px; border-radius: 26px; background: rgba(15,23,42,.85); border: 1px solid #334155;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; font-size: 33px; text-align: center; }
+  .step .e { font-size: 66px; line-height: 1; }
+  .step small { font-size: 23px; color: #64748b; }
+  .link { width: 96px; height: 4px; background: linear-gradient(90deg, #334155, #67e8f9); position: relative; }
+  .link .dot { position: absolute; top: -6px; width: 16px; height: 16px; border-radius: 50%; background: #67e8f9; box-shadow: 0 0 18px #67e8f9; }
+  .relate { border-color: #34d399; box-shadow: 0 0 70px rgba(52,211,153,.28); }
+
+  /* outro */
+  .stats { display: flex; gap: 80px; margin-top: 70px; }
+  .stats div { font-size: 30px; color: #94a3b8; }
+  .stats b { display: block; font-size: 80px; color: #f8fafc; font-weight: 700; }
+  .url { font-size: 42px; color: #67e8f9; margin-top: 70px; }
+  .badge { margin-top: 34px; font-size: 30px; color: #cbd5e1; border: 1px solid #334155; padding: 14px 34px; border-radius: 999px; }
+  .logo line { stroke: #475569; stroke-width: 4; stroke-dasharray: 220; }
+</style>
+</head>
+<body>
+<div class="glow"></div>
+
+<section class="scene" id="problem">
+  <div class="label" data-at="0">THE PROBLEM</div>
+  <div class="big" data-at="0.02"><span id="val">$0.0M</span><small>valuation</small></div>
+  <div class="stat" data-at="0.2">comes from one spreadsheet:<br><b>519 cells</b> and <b>1,071 hidden links</b></div>
+  <div class="quiet" data-at="0.84">Nobody notices.</div>
+  <div class="sheet" data-at="0.18">
+    <div class="grid" id="grid"></div>
+    <svg class="links" id="links" viewBox="0 0 788 528"></svg>
+  </div>
+  <div class="callout mono" data-at="0.6">P&amp;L!S5 &nbsp;=S3<b style="color:#fb7185">+</b>S4 &nbsp;· should subtract costs</div>
+</section>
+
+<section class="scene" id="insight">
+  <div class="label" data-at="0">THE INSIGHT</div>
+  <div class="two">
+    <div class="panel" data-at="0.03">
+      <div class="cap">Excel's trace arrows</div>
+      <div class="hop mono"><div class="box">B5</div><div class="arrow"></div><div class="box">C10</div></div>
+      <div class="q">…one formula at a time</div>
+    </div>
+    <div class="panel" data-at="0.2">
+      <div class="cap">What's really inside</div>
+      <svg id="g" viewBox="0 0 900 600"></svg>
+    </div>
+  </div>
+  <div class="punch" data-at="0.6">A spreadsheet is a <span class="grad">graph.</span></div>
+</section>
+
+<section class="scene center" id="solution">
+  <div class="label" data-at="0">THE SOLUTION</div>
+  <h1 data-at="0.02">Formula<span class="grad">Graph</span> AI</h1>
+  <h2 data-at="0.12">turns any workbook into a dependency graph in <b style="color:#6ee7b7">Relate</b>,<br>Neo4j's embedded graph database</h2>
+  <div class="tiles">
+    <div class="tile" data-at="0.5"><div class="ic" style="background:rgba(251,191,36,.15);color:#fcd34d">↑</div><h3>Explain any number</h3><p>Walk the graph upstream to the inputs that drive it.</p></div>
+    <div class="tile" data-at="0.63"><div class="ic" style="background:rgba(52,211,153,.15);color:#6ee7b7">↓</div><h3>Test any change</h3><p>Walk downstream and recalculate every cell it affects.</p></div>
+    <div class="tile" data-at="0.76"><div class="ic" style="background:rgba(244,63,94,.15);color:#fda4af">!</div><h3>Catch hidden errors</h3><p>Graph queries flag cycles, constants and drift.</p></div>
+  </div>
+</section>
+
+<section class="scene center" id="how">
+  <div class="label" data-at="0">HOW IT WORKS</div>
+  <h1 data-at="0.02" style="font-size:78px">Every answer is a graph traversal</h1>
+  <div class="pipe">
+    <div class="step" data-at="0.1"><div class="e">📄</div>Excel file<small>.xlsx / .xlsm</small></div>
+    <div class="link" data-at="0.17"><span class="dot"></span></div>
+    <div class="step" data-at="0.22"><div class="e">🧩</div>Parse formulas<small>cells · references</small></div>
+    <div class="link" data-at="0.29"><span class="dot"></span></div>
+    <div class="step relate" data-at="0.34"><div class="e">🕸️</div>Relate graph<small>(:Cell)-[:FEEDS_INTO]-&gt;</small></div>
+    <div class="link" data-at="0.48"><span class="dot"></span></div>
+    <div class="step" data-at="0.53"><div class="e">🔎</div>Cypher traversal<small>upstream · downstream</small></div>
+    <div class="link" data-at="0.66"><span class="dot"></span></div>
+    <div class="step" data-at="0.71"><div class="e">✅</div>Answer<small>with its Cypher</small></div>
+  </div>
+</section>
+
+<section class="scene center" id="outro">
+  <svg class="logo" width="240" height="190" viewBox="0 0 240 190" data-at="0">
+    <line x1="55" y1="95" x2="185" y2="42" /><line x1="55" y1="95" x2="185" y2="148" />
+    <circle cx="55" cy="95" r="32" fill="#fbbf24" /><circle cx="185" cy="42" r="32" fill="#38bdf8" /><circle cx="185" cy="148" r="32" fill="#34d399" />
+  </svg>
+  <h1 data-at="0.04">Formula<span class="grad">Graph</span> AI</h1>
+  <h2 data-at="0.12">See the hidden graph inside every spreadsheet</h2>
+  <div class="stats" data-at="0.28">
+    <div><b>~1 s</b>to build the graph</div><div><b>13</b>risks found</div><div><b>100%</b>answers from Cypher</div>
+  </div>
+  <div class="url mono" data-at="0.46">github.com/urvishapatel1511/formulagraph-ai</div>
+  <div class="badge" data-at="0.56">Built on Relate by Neo4j · Context, connected</div>
+</section>
+
+<script>
+  const clamp = (x) => Math.max(0, Math.min(1, x));
+  const ease = (p) => 1 - Math.pow(1 - clamp(p), 3);
+  const inOut = (p) => { p = clamp(p); return p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; };
+  let seed = 7;
+  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+
+  // --- problem: grid of cells and the hidden links between them
+  const grid = document.getElementById("grid");
+  const cells = [];
+  for (let i = 0; i < 144; i++) {
+    const c = document.createElement("div");
+    c.className = "cell" + (i % 12 < 2 ? " a" : rnd() < 0.62 ? " f" : "");
+    grid.appendChild(c); cells.push(c);
+  }
+  const BAD = 12 * 6 + 7;
+  const linkSvg = document.getElementById("links");
+  const pos = (i) => [((i % 12) + 0.5) * 788 / 12, (Math.floor(i / 12) + 0.5) * 528 / 12];
+  const links = [];
+  for (let k = 0; k < 48; k++) {
+    const a = Math.floor(rnd() * 144), b = k < 6 ? BAD : Math.floor(rnd() * 144);
+    const [x1, y1] = pos(a), [x2, y2] = pos(b);
+    linkSvg.insertAdjacentHTML("beforeend", `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`);
+    links.push(linkSvg.lastElementChild);
+  }
+
+  // --- insight: scattered nodes that settle into a graph, then a path lights up
+  const g = document.getElementById("g");
+  const G = [[110,300],[250,170],[250,430],[400,110],[400,300],[400,490],[560,200],[560,400],[700,300],[820,300],[130,120],[130,480]];
+  const E = [[0,1],[0,2],[1,3],[1,4],[2,4],[2,5],[3,6],[4,6],[4,7],[5,7],[6,8],[7,8],[8,9],[10,1],[11,2]];
+  const PATH = [[0,1],[1,4],[4,6],[6,8],[8,9]];
+  const COL = ["#fbbf24","#38bdf8","#38bdf8","#38bdf8","#38bdf8","#38bdf8","#38bdf8","#38bdf8","#38bdf8","#34d399","#fbbf24","#fbbf24"];
+  const edgeEls = E.map(([a, b]) => { g.insertAdjacentHTML("beforeend", `<line/>`); return g.lastElementChild; });
+  const nodeEls = G.map((_, i) => { g.insertAdjacentHTML("beforeend", `<circle r="22" fill="${COL[i]}"/>`); return g.lastElementChild; });
+  const start = G.map((_, i) => [120 + (i % 6) * 130, 190 + Math.floor(i / 6) * 170]);
+
+  window.__seek = (id, t, d) => {
+    document.querySelectorAll(".scene").forEach((s) => (s.style.display = "none"));
+    const scene = document.getElementById(id);
+    scene.style.display = scene.classList.contains("center") ? "flex" : "block";
+    scene.style.transform = `scale(${1 + 0.035 * t / d})`;
+    scene.querySelectorAll("[data-at]").forEach((el) => {
+      const p = ease((t - Number(el.dataset.at) * d) / 0.7);
+      el.style.opacity = p;
+      el.style.transform = `translateY(${30 * (1 - p)}px)`;
+    });
+
+    if (id === "problem") {
+      const p = ease((t - 0.03 * d) / 1.8);
+      document.getElementById("val").textContent = "$" + (12.55 * p).toFixed(1) + "M";
+      links.forEach((l, k) => (l.style.strokeDashoffset = 1000 * (1 - ease((t - 0.3 * d - k * 0.05) / 2.4))));
+      const bad = cells[BAD], tb = t - 0.58 * d;
+      bad.classList.toggle("bad", tb > 0);
+      if (tb > 0) { const ph = (tb % 1.2) / 1.2; bad.style.boxShadow = `0 0 0 ${28 * ph}px rgba(244,63,94,${0.85 * (1 - ph)})`; }
+      else bad.style.boxShadow = "none";
+    }
+    if (id === "insight") {
+      const m = inOut((t - 0.32 * d) / 1.8);
+      const P = G.map((q, i) => [start[i][0] + (q[0] - start[i][0]) * m, start[i][1] + (q[1] - start[i][1]) * m]);
+      nodeEls.forEach((c, i) => { c.setAttribute("cx", P[i][0]); c.setAttribute("cy", P[i][1]); c.setAttribute("r", 22 + (i === 9 ? 12 * m : 2 * m)); });
+      const lit = (t - 0.72 * d) / 0.35; // one path edge per 0.35 s
+      edgeEls.forEach((l, k) => {
+        const [a, b] = E[k];
+        l.setAttribute("x1", P[a][0]); l.setAttribute("y1", P[a][1]); l.setAttribute("x2", P[b][0]); l.setAttribute("y2", P[b][1]);
+        l.style.opacity = clamp((t - 0.32 * d - 1.0) / 0.8);
+        const pi = PATH.findIndex(([x, y]) => x === a && y === b);
+        const on = pi >= 0 && lit > pi;
+        l.style.stroke = on ? "#22d3ee" : "#475569";
+        l.style.strokeWidth = on ? 7 : 3;
+      });
+    }
+    if (id === "how") {
+      scene.querySelectorAll(".dot").forEach((dot, k) => (dot.style.left = `${(((t + k * 0.3) / 1.3) % 1) * 90 - 8}px`));
+    }
+    if (id === "outro") {
+      scene.querySelectorAll(".logo line").forEach((l) => (l.style.strokeDashoffset = 220 * (1 - ease((t - 0.2) / 1.2))));
+    }
+    return true;
+  };
+  window.__seek("problem", 0, 10);
+</script>
+</body>
+</html>

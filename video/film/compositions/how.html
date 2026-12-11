@@ -1,0 +1,61 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: Inter, sans-serif; color: #f8fafc; }
+    #how-dots { position: absolute; inset: 0; background-image: radial-gradient(rgba(148, 163, 184, 0.1) 1px, transparent 1px); background-size: 32px 32px; }
+    #how-title { position: absolute; left: 0; right: 0; top: 170px; text-align: center; }
+    #how-title .k { font-size: 30px; letter-spacing: 0.22em; color: #67e8f9; font-weight: 700; opacity: 0; }
+    #how-title .t { font-size: 76px; font-weight: 800; letter-spacing: -0.03em; margin-top: 14px; opacity: 0; filter: blur(8px); }
+    .how-card { position: absolute; top: 400px; width: 390px; height: 420px; border-radius: 24px; background: #0b1222; border: 1px solid #1e293b; padding: 34px 30px; opacity: 0; filter: blur(8px); }
+    .how-card.hl { border-color: rgba(34, 211, 238, 0.6); box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.3), 0 20px 60px rgba(34, 211, 238, 0.12); }
+    .how-card svg { width: 84px; height: 84px; }
+    .how-card .n { font-size: 36px; font-weight: 800; margin-top: 22px; letter-spacing: -0.01em; }
+    .how-card .d { font-size: 28px; color: #94a3b8; margin-top: 10px; line-height: 1.35; }
+    .how-card .d.mono { font-family: "JetBrains Mono", monospace; font-size: 23px; color: #67e8f9; }
+    #how-arrows { position: absolute; inset: 0; }
+    #how-arrows path { fill: none; stroke: #22d3ee; stroke-width: 4; stroke-dasharray: 90; stroke-dashoffset: 90; }
+  </style>
+  <div id="root" data-composition-id="how" data-width="1920" data-height="1080">
+    <div id="how-dots"></div>
+    <div id="how-title"><div class="k">UNDER THE HOOD</div><div class="t">Every answer is a graph traversal</div></div>
+    <svg id="how-arrows" viewBox="0 0 1920 1080">
+      <path d="M 470 610 L 530 610 M 514 596 L 530 610 L 514 624" />
+      <path d="M 940 610 L 1000 610 M 984 596 L 1000 610 L 984 624" />
+      <path d="M 1410 610 L 1470 610 M 1454 596 L 1470 610 L 1454 624" />
+    </svg>
+    <div class="how-card" id="how-1" style="left:70px">
+      <svg viewBox="0 0 48 48"><rect x="4" y="6" width="40" height="36" rx="5" fill="#064e3b" stroke="#34d399" stroke-width="2.5" /><path d="M4 18 H44 M4 30 H44 M18 6 V42 M31 6 V42" stroke="#34d399" stroke-width="2" /></svg>
+      <div class="n">Excel workbook</div><div class="d">.xlsx parsed into cells, formulas and references</div>
+    </div>
+    <div class="how-card hl" id="how-2" style="left:540px">
+      <svg viewBox="0 0 48 48"><path d="M12 24 L34 10 M12 24 L34 38 M34 10 L34 38" stroke="#475569" stroke-width="2.5" /><circle cx="12" cy="24" r="7" fill="#fbbf24" /><circle cx="34" cy="10" r="7" fill="#38bdf8" /><circle cx="34" cy="38" r="7" fill="#34d399" /></svg>
+      <div class="n">Relate graph</div><div class="d mono" data-layout-ignore>(:Cell)-[:FEEDS_INTO]-&gt;(:Cell)</div><div class="d">stored in Neo4j's embedded database</div>
+    </div>
+    <div class="how-card" id="how-3" style="left:1010px">
+      <svg viewBox="0 0 48 48"><rect x="4" y="8" width="40" height="28" rx="10" fill="#083344" stroke="#22d3ee" stroke-width="2.5" /><path d="M14 36 L12 44 L22 36" fill="#083344" stroke="#22d3ee" stroke-width="2.5" stroke-linejoin="round" /><circle cx="16" cy="22" r="2.5" fill="#67e8f9" /><circle cx="24" cy="22" r="2.5" fill="#67e8f9" /><circle cx="32" cy="22" r="2.5" fill="#67e8f9" /></svg>
+      <div class="n">Your question</div><div class="d">“Why is valuation $12M?” or “What if growth drops?”</div>
+    </div>
+    <div class="how-card" id="how-4" style="left:1480px">
+      <svg viewBox="0 0 48 48"><rect x="4" y="6" width="40" height="36" rx="6" fill="#022c22" stroke="#6ee7b7" stroke-width="2.5" /><path d="M12 18 L18 24 L12 30 M22 30 H34" stroke="#6ee7b7" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      <div class="n">Cypher traversal</div><div class="d">upstream, downstream or shortest path</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.set(".how-card", { y: 20 }, 0);
+      // n13 at 0.3: "Under the hood: parse the workbook, store it as a graph in Relate, and answer every question with a Cypher traversal."
+      tl.to("#how-title .k", { opacity: 1, duration: 0.3 }, 0.35);
+      tl.to("#how-title .t", { opacity: 1, filter: "blur(0px)", duration: 0.2 }, 0.6);
+      const card = (sel, t) => tl.to(sel, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.5, ease: "expo.out" }, t);
+      card("#how-1", 1.45);
+      tl.to("#how-arrows path:nth-child(1)", { strokeDashoffset: 0, duration: 0.35, ease: "power2.out" }, 2.5);
+      card("#how-2", 2.75);
+      tl.to("#how-arrows path:nth-child(2)", { strokeDashoffset: 0, duration: 0.35, ease: "power2.out" }, 4.4);
+      card("#how-3", 4.7);
+      tl.to("#how-arrows path:nth-child(3)", { strokeDashoffset: 0, duration: 0.35, ease: "power2.out" }, 5.7);
+      card("#how-4", 6.0);
+      tl.to(["#how-title", "#how-arrows", ".how-card"], { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power2.in" }, 7.75);
+      window.__timelines["how"] = tl;
+    })();
+  </script>
+</template>

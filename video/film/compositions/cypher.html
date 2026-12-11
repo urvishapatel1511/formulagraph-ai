@@ -1,0 +1,87 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: Inter, sans-serif; color: #f8fafc; background: #020617; }
+    #cy-cam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+    .shot { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; opacity: 0; }
+    .spot { position: absolute; border-radius: 14px; box-shadow: 0 0 0 4000px rgba(2, 6, 23, 0.74), 0 0 0 2px rgba(110, 231, 183, 0.9), 0 0 24px rgba(52, 211, 153, 0.5); opacity: 0; }
+    .cursor { position: absolute; left: 0; top: 0; width: 26px; height: 32px; opacity: 0; filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6)); }
+    .callout { position: absolute; padding: 24px 32px; border-radius: 20px; background: rgba(8, 15, 32, 0.92); border: 1px solid rgba(110, 231, 183, 0.4); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55); opacity: 0; filter: blur(8px); }
+    .callout .k { font-size: 28px; letter-spacing: 0.1em; text-transform: uppercase; color: #6ee7b7; font-weight: 700; margin-bottom: 10px; }
+    .callout .m { font-size: 46px; font-weight: 800; line-height: 1.12; letter-spacing: -0.015em; }
+    .callout .s { font-size: 29px; color: #94a3b8; margin-top: 12px; }
+    .mono { font-family: "JetBrains Mono", monospace; color: #6ee7b7; font-size: 24px; }
+    .chap { position: absolute; left: 56px; top: 44px; padding: 10px 22px; border-radius: 999px; background: rgba(8, 47, 73, 0.92); border: 1px solid rgba(103, 232, 249, 0.5); font-size: 28px; font-weight: 700; color: #ecfeff; }
+    .chap b { color: #67e8f9; margin-right: 10px; }
+  </style>
+  <div id="root" data-composition-id="cypher" data-width="1920" data-height="1080">
+    <div id="cy-cam" data-layout-allow-overflow>
+      <img class="shot" id="cy-prev" src="assets/ui/whatif_cypher.png" alt="" />
+      <img class="shot" id="cy-console" src="assets/ui/console.png" alt="" />
+      <div class="spot" id="cy-spot-list" style="left:1546px;top:418px;width:272px;height:200px"></div>
+      <div class="spot" id="cy-spot-bfs" style="left:1546px;top:620px;width:272px;height:86px"></div>
+      <div class="spot" id="cy-spot-run" style="left:1527px;top:412px;width:387px;height:100px"></div>
+      <svg class="cursor" id="cy-cursor" viewBox="0 0 26 32"><path d="M2 2 L2 26 L8.5 20 L13 30 L17 28 L12.5 18.5 L21 18.5 Z" fill="#fff" stroke="#0f172a" stroke-width="2" stroke-linejoin="round" /></svg>
+    </div>
+    <div class="chap"><b>05</b>Nothing is guessed</div>
+    <div class="callout" id="cy-c-1" style="left:110px;top:330px">
+      <div class="k">Nothing is guessed</div>
+      <div class="m">Every answer shows its Cypher</div>
+      <div class="s">6 queries ran in Relate for this answer</div>
+    </div>
+    <div class="callout" id="cy-c-2" style="left:110px;top:500px">
+      <div class="k">Ran in Relate</div>
+      <div class="m">Downstream, one hop at a time</div>
+    </div>
+    <div class="callout" id="cy-c-3" style="left:110px;top:390px">
+      <div class="k">Cypher console · read-only</div>
+      <div class="m">Shortest path: growth → valuation</div>
+      <div class="s">1 row in 91 ms</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const W = 1920, H = 1080;
+      const cam = (r, o = {}) => {
+        const pad = o.pad || 1.3, max = o.max || 2.6;
+        let s = Math.max(1, Math.min(W / (r.w * pad), H / (r.h * pad), max));
+        let x = W / 2 - s * (r.x + r.w / 2) + (o.dx || 0), y = H / 2 - s * (r.y + r.h / 2) + (o.dy || 0);
+        x = Math.min(0, Math.max(W - W * s, x)); y = Math.min(0, Math.max(H - H * s, y));
+        return { x, y, scale: s };
+      };
+      const move = (r, t, d = 0.9, o = {}) => tl.to("#cy-cam", { ...cam(r, o), duration: d, ease: "power2.inOut" }, t);
+      const on = (sel, t, d = 0.3) => tl.to(sel, { opacity: 1, duration: d, ease: "power2.out" }, t);
+      const off = (sel, t, d = 0.2) => tl.to(sel, { opacity: 0, duration: d, ease: "power2.in" }, t);
+      const callIn = (sel, t) => tl.to(sel, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.45, ease: "expo.out" }, t);
+      const callOut = (sel, t) => tl.to(sel, { opacity: 0, filter: "blur(6px)", duration: 0.2, ease: "power2.in" }, t);
+
+      tl.set("#cy-cam", cam({ x: 1552, y: 150, w: 338, h: 260 }, { max: 2.4 }), 0);
+      tl.set(".callout", { y: 14 }, 0);
+      tl.set("#cy-prev", { opacity: 1 }, 0);
+      tl.set("#cy-cursor", { x: 1700, y: 520, scale: 1 }, 0);
+      // n12 at 0.3: "Nothing is guessed."
+      move({ x: 1552, y: 420, w: 262, h: 290 }, 0, 0.7, { max: 2.4 });
+      on("#cy-spot-list", 0.5);
+      callIn("#cy-c-1", 0.6);
+      // "Every answer shows the exact Cypher it ran in Relate"
+      off("#cy-spot-list", 2.7);
+      on("#cy-spot-bfs", 2.75);
+      callOut("#cy-c-1", 2.4);
+      callIn("#cy-c-2", 2.55);
+      callOut("#cy-c-2", 4.4);
+      off("#cy-spot-bfs", 4.35);
+      // "...and you can query the graph yourself."
+      on("#cy-console", 4.5, 0.25);
+      move({ x: 1533, y: 150, w: 375, h: 360 }, 4.45, 0.7, { max: 2.4 });
+      on("#cy-cursor", 4.8, 0.12);
+      tl.to("#cy-cursor", { x: 1585, y: 428, duration: 0.4, ease: "power3.inOut" }, 4.85);
+      tl.to("#cy-cursor", { scale: 0.82, duration: 0.06 }, 5.3);
+      tl.to("#cy-cursor", { scale: 1, duration: 0.14 }, 5.36);
+      off("#cy-cursor", 5.8, 0.15);
+      on("#cy-spot-run", 5.5);
+      callIn("#cy-c-3", 5.6);
+      tl.to(["#cy-cam", ".chap", "#cy-c-3"], { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power2.in" }, 7.35);
+      window.__timelines["cypher"] = tl;
+    })();
+  </script>
+</template>

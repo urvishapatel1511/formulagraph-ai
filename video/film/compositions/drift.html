@@ -1,0 +1,100 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: Inter, sans-serif; color: #f8fafc; background: #020617; }
+    #drift-cam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+    .shot { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; opacity: 0; }
+    .spot { position: absolute; border-radius: 14px; box-shadow: 0 0 0 4000px rgba(2, 6, 23, 0.74), 0 0 0 2px rgba(103, 232, 249, 0.9), 0 0 24px rgba(34, 211, 238, 0.5); opacity: 0; }
+    .spot.red { box-shadow: 0 0 0 4000px rgba(2, 6, 23, 0.74), 0 0 0 2px rgba(251, 113, 133, 0.95), 0 0 24px rgba(244, 63, 94, 0.55); }
+    .cursor { position: absolute; left: 0; top: 0; width: 26px; height: 32px; opacity: 0; filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6)); }
+    .callout { position: absolute; padding: 24px 32px; border-radius: 20px; background: rgba(8, 15, 32, 0.92); border: 1px solid rgba(103, 232, 249, 0.35); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55); opacity: 0; filter: blur(8px); }
+    .callout.red { border-color: rgba(251, 113, 133, 0.5); }
+    .callout .k { font-size: 28px; letter-spacing: 0.1em; text-transform: uppercase; color: #67e8f9; font-weight: 700; margin-bottom: 10px; }
+    .callout.red .k { color: #fda4af; }
+    .callout .m { font-size: 46px; font-weight: 800; line-height: 1.12; letter-spacing: -0.015em; }
+    .callout .s { font-size: 29px; color: #94a3b8; margin-top: 10px; }
+    .mono { font-family: "JetBrains Mono", monospace; }
+    .chap { position: absolute; left: 56px; top: 44px; padding: 10px 22px; border-radius: 999px; background: rgba(8, 47, 73, 0.92); border: 1px solid rgba(103, 232, 249, 0.5); font-size: 28px; font-weight: 700; color: #ecfeff; }
+    .chap b { color: #67e8f9; margin-right: 10px; }
+  </style>
+  <div id="root" data-composition-id="drift" data-width="1920" data-height="1080">
+    <div id="drift-cam" data-layout-allow-overflow>
+      <img class="shot" id="drift-loaded" src="assets/ui/loaded.png" alt="" />
+      <img class="shot" id="drift-open" src="assets/ui/drift_open.png" alt="" />
+      <img class="shot" id="drift-trace" src="assets/ui/drift.png" alt="" />
+      <div class="spot" id="drift-spot-row" style="left:14px;top:436px;width:271px;height:44px"></div>
+      <div class="spot red" id="drift-spot-card" style="left:20px;top:471px;width:259px;height:190px"></div>
+      <div class="spot red" id="drift-spot-formula" style="left:1533px;top:214px;width:375px;height:47px"></div>
+      <div class="spot" id="drift-spot-affects" style="left:1722px;top:274px;width:186px;height:77px"></div>
+      <svg class="cursor" id="drift-cursor" viewBox="0 0 26 32"><path d="M2 2 L2 26 L8.5 20 L13 30 L17 28 L12.5 18.5 L21 18.5 Z" fill="#fff" stroke="#0f172a" stroke-width="2" stroke-linejoin="round" /></svg>
+    </div>
+    <div class="chap"><b>02</b>Find hidden errors</div>
+    <div class="callout red" id="drift-c-card" style="left:690px;top:330px">
+      <div class="k">Formula drift · P&amp;L!S5</div>
+      <div class="m">Gross Profit [M18] <span class="mono" style="color:#fda4af">=S3+S4</span></div>
+      <div class="s">Its 35 neighbours subtract</div>
+    </div>
+    <div class="callout red" id="drift-c-formula" style="left:300px;top:250px">
+      <div class="k">It adds costs</div>
+      <div class="m">COGS is added, not subtracted</div>
+      <div class="s">Expected <span class="mono" style="color:#6ee7b7">=S3-S4</span></div>
+    </div>
+    <div class="callout" id="drift-c-affects" style="left:300px;top:540px">
+      <div class="k">Blast radius</div>
+      <div class="m">21 cells downstream are wrong</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const W = 1920, H = 1080;
+      const cam = (r, o = {}) => {
+        const pad = o.pad || 1.3, max = o.max || 2.6;
+        let s = Math.max(1, Math.min(W / (r.w * pad), H / (r.h * pad), max));
+        let x = W / 2 - s * (r.x + r.w / 2) + (o.dx || 0), y = H / 2 - s * (r.y + r.h / 2) + (o.dy || 0);
+        x = Math.min(0, Math.max(W - W * s, x)); y = Math.min(0, Math.max(H - H * s, y));
+        return { x, y, scale: s };
+      };
+      const move = (r, t, d = 0.9, o = {}) => tl.to("#drift-cam", { ...cam(r, o), duration: d, ease: "power2.inOut" }, t);
+      const on = (sel, t, d = 0.3) => tl.to(sel, { opacity: 1, duration: d, ease: "power2.out" }, t);
+      const off = (sel, t, d = 0.2) => tl.to(sel, { opacity: 0, duration: d, ease: "power2.in" }, t);
+      const callIn = (sel, t) => tl.to(sel, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.45, ease: "expo.out" }, t);
+      const callOut = (sel, t) => tl.to(sel, { opacity: 0, filter: "blur(6px)", duration: 0.2, ease: "power2.in" }, t);
+
+      // Continues from the last frame of "load" (health + issues framing).
+      tl.set("#drift-cam", cam({ x: 16, y: 161, w: 267, h: 472 }), 0);
+      tl.set(".callout", { y: 14 }, 0);
+      tl.set("#drift-loaded", { opacity: 1 }, 0);
+      tl.set("#drift-cursor", { x: 230, y: 560, scale: 1 }, 0);
+      move({ x: 16, y: 336, w: 267, h: 300 }, 0, 0.6, { max: 2.2 });
+
+      // n08 at 0.3: "Here is that bug."
+      on("#drift-cursor", 0.05, 0.15);
+      tl.to("#drift-cursor", { x: 140, y: 452, duration: 0.42, ease: "power3.inOut" }, 0.05);
+      tl.to("#drift-cursor", { scale: 0.82, duration: 0.06 }, 0.5);
+      tl.to("#drift-cursor", { scale: 1, duration: 0.14 }, 0.56);
+      on("#drift-open", 0.55, 0.12);
+      move({ x: 16, y: 430, w: 267, h: 235 }, 0.65, 0.7, { max: 2.2 });
+      on("#drift-spot-card", 0.9);
+      // "Gross Profit in month eighteen..."
+      callIn("#drift-c-card", 1.1);
+      callOut("#drift-c-card", 3.0);
+      off("#drift-spot-card", 2.75);
+      tl.to("#drift-cursor", { x: 150, y: 560, duration: 0.35, ease: "power3.inOut" }, 2.7);
+      tl.to("#drift-cursor", { scale: 0.82, duration: 0.06 }, 3.1);
+      tl.to("#drift-cursor", { scale: 1, duration: 0.14 }, 3.16);
+      on("#drift-trace", 3.15, 0.15);
+      off("#drift-cursor", 3.3, 0.1);
+      // "...adds instead of subtracts" — the formula in the Inspector.
+      move({ x: 1537, y: 150, w: 367, h: 470 }, 3.15, 0.8, { max: 2.2 });
+      on("#drift-spot-formula", 3.75);
+      callIn("#drift-c-formula", 3.6);
+      // "...and it contaminates 21 cells downstream."
+      off("#drift-spot-formula", 4.95);
+      on("#drift-spot-affects", 5.0);
+      callIn("#drift-c-affects", 5.1);
+      callOut(["#drift-c-formula", "#drift-c-affects"], 7.65);
+      off("#drift-spot-affects", 7.65, 0.3);
+      window.__timelines["drift"] = tl;
+    })();
+  </script>
+</template>

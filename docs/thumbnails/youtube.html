@@ -1,0 +1,57 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1280px; height: 720px; overflow: hidden; background: #020617; font-family: "Segoe UI", Arial, sans-serif; color: #f8fafc; }
+  #bg { position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 78% 50%, rgba(34, 211, 238, 0.16), transparent 55%),
+                radial-gradient(rgba(148, 163, 184, 0.13) 1.2px, transparent 1.2px) 0 0 / 28px 28px, #020617; }
+  .brand { position: absolute; left: 56px; top: 44px; display: flex; align-items: center; gap: 14px; font-size: 32px; font-weight: 700; letter-spacing: -0.01em; }
+  .brand b { color: #22d3ee; }
+  h1 { position: absolute; left: 56px; top: 140px; font-family: "Segoe UI Black", "Segoe UI", sans-serif; font-weight: 900; font-size: 96px; line-height: 0.98; letter-spacing: -0.035em; }
+  h1 .acc { color: #22d3ee; }
+  .bug { position: absolute; left: 56px; top: 478px; display: flex; align-items: center; gap: 18px; }
+  .bug .f { padding: 12px 22px; border-radius: 14px; background: #f43f5e; color: #fff; font-family: Consolas, monospace; font-weight: 700; font-size: 44px; box-shadow: 0 10px 40px rgba(244, 63, 94, 0.45); }
+  .bug .t { font-size: 34px; font-weight: 700; color: #fecdd3; line-height: 1.1; }
+  .foot { position: absolute; left: 56px; bottom: 46px; padding: 10px 22px; border-radius: 999px; border: 1px solid rgba(52, 211, 153, 0.5); background: rgba(6, 78, 59, 0.35); font-size: 26px; font-weight: 600; color: #d1fae5; }
+  .foot i { display: inline-block; width: 12px; height: 12px; border-radius: 6px; background: #34d399; margin-right: 10px; vertical-align: middle; }
+  svg.g { position: absolute; left: 640px; top: 80px; width: 620px; height: 600px; }
+  .lbl { font-size: 26px; font-weight: 700; fill: #e2e8f0; }
+</style>
+</head>
+<body>
+  <div id="bg"></div>
+  <div class="brand">
+    <svg viewBox="0 0 32 32" width="46" height="46"><path d="M10 14 L21 9 M10 18 L21 23" stroke="#64748b" stroke-width="2.4"/><circle cx="8" cy="16" r="5" fill="#fbbf24"/><circle cx="24" cy="8" r="5" fill="#38bdf8"/><circle cx="24" cy="24" r="5" fill="#34d399"/></svg>
+    <span>FormulaGraph <b>AI</b></span>
+  </div>
+  <h1>Your<br/>spreadsheet<br/>is a <span class="acc">graph.</span></h1>
+  <div class="bug"><div class="f">=S3+S4</div><div class="t">1 hidden bug<br/>found in seconds</div></div>
+  <div class="foot"><i></i>Built on Relate by Neo4j</div>
+
+  <svg class="g" viewBox="0 0 620 600">
+    <g stroke="#22d3ee" stroke-width="5" stroke-dasharray="12 9" fill="none" opacity="0.9">
+      <path d="M 80 470 L 200 380"/><path d="M 200 380 L 330 300"/><path d="M 330 300 L 450 210"/><path d="M 450 210 L 540 110"/>
+    </g>
+    <g stroke="#334155" stroke-width="4" fill="none">
+      <path d="M 70 300 L 200 380"/><path d="M 200 380 L 230 520"/><path d="M 330 300 L 380 440"/><path d="M 450 210 L 330 140"/>
+    </g>
+    <circle cx="70" cy="300" r="16" fill="#fbbf24" opacity="0.55"/>
+    <circle cx="230" cy="520" r="16" fill="#38bdf8" opacity="0.55"/>
+    <circle cx="380" cy="440" r="16" fill="#38bdf8" opacity="0.55"/>
+    <circle cx="330" cy="140" r="16" fill="#38bdf8" opacity="0.55"/>
+    <circle cx="80" cy="470" r="28" fill="#fbbf24"/>
+    <circle cx="200" cy="380" r="26" fill="#38bdf8"/>
+    <circle cx="330" cy="300" r="30" fill="#34d399" stroke="#f43f5e" stroke-width="8"/>
+    <circle cx="450" cy="210" r="26" fill="#34d399"/>
+    <circle cx="540" cy="110" r="44" fill="#34d399" style="filter: drop-shadow(0 0 24px rgba(52,211,153,0.8))"/>
+    <text class="lbl" x="80" y="530" text-anchor="middle">Growth</text>
+    <text class="lbl" x="200" y="440" text-anchor="middle">Revenue</text>
+    <text class="lbl" x="330" y="362" text-anchor="middle" fill="#fda4af" style="fill:#fda4af">Gross Profit</text>
+    <text class="lbl" x="450" y="270" text-anchor="middle">EBITDA</text>
+    <text x="612" y="44" text-anchor="end" style="font-size:40px;font-weight:900;fill:#ffffff;font-family:'Segoe UI Black','Segoe UI'">$12.55M</text>
+  </svg>
+</body>
+</html>

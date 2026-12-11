@@ -1,0 +1,104 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: Inter, sans-serif; color: #f8fafc; background: #020617; }
+    #load-cam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+    .shot { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; opacity: 0; }
+    .spot { position: absolute; border-radius: 14px; box-shadow: 0 0 0 4000px rgba(2, 6, 23, 0.74), 0 0 0 2px rgba(103, 232, 249, 0.9), 0 0 24px rgba(34, 211, 238, 0.5); opacity: 0; }
+    .cursor { position: absolute; left: 0; top: 0; width: 26px; height: 32px; opacity: 0; filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6)); }
+    .callout { position: absolute; padding: 24px 32px; border-radius: 20px; background: rgba(8, 15, 32, 0.92); border: 1px solid rgba(103, 232, 249, 0.35); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55); opacity: 0; filter: blur(8px); }
+    .callout .k { font-size: 28px; letter-spacing: 0.1em; text-transform: uppercase; color: #67e8f9; font-weight: 700; margin-bottom: 10px; }
+    .callout .m { font-size: 46px; font-weight: 800; line-height: 1.12; letter-spacing: -0.015em; }
+    .callout .s { font-size: 29px; color: #94a3b8; margin-top: 10px; }
+    .chap { position: absolute; left: 56px; top: 44px; padding: 10px 22px; border-radius: 999px; background: rgba(8, 47, 73, 0.92); border: 1px solid rgba(103, 232, 249, 0.5); font-size: 28px; font-weight: 700; color: #ecfeff; opacity: 0; }
+    .chap b { color: #67e8f9; margin-right: 10px; }
+    .chip { position: absolute; padding: 14px 28px; border-radius: 999px; background: rgba(8, 15, 32, 0.92); border: 1px solid rgba(103, 232, 249, 0.4); font-size: 32px; font-weight: 700; opacity: 0; }
+    .chip i { display: inline-block; width: 16px; height: 16px; border-radius: 8px; background: #38bdf8; margin-right: 12px; }
+    .chip u { display: inline-block; width: 34px; height: 4px; background: #22d3ee; margin-right: 12px; vertical-align: middle; text-decoration: none; }
+  </style>
+  <div id="root" data-composition-id="load" data-width="1920" data-height="1080">
+    <div id="load-cam" data-layout-allow-overflow>
+      <img class="shot" id="load-landing" src="assets/ui/landing.png" alt="" />
+      <img class="shot" id="load-building" src="assets/ui/building.png" alt="" />
+      <img class="shot" id="load-loaded" src="assets/ui/loaded.png" alt="" />
+      <div class="spot" id="load-spot-file" style="left:12px;top:70px;width:275px;height:76px"></div>
+      <div class="spot" id="load-spot-health" style="left:12px;top:157px;width:275px;height:163px"></div>
+      <div class="spot" id="load-spot-issues" style="left:12px;top:332px;width:275px;height:305px"></div>
+      <svg class="cursor" id="load-cursor" viewBox="0 0 26 32"><path d="M2 2 L2 26 L8.5 20 L13 30 L17 28 L12.5 18.5 L21 18.5 Z" fill="#fff" stroke="#0f172a" stroke-width="2" stroke-linejoin="round" /></svg>
+    </div>
+    <div class="chap" id="load-chap"><b>01</b>Load a real model</div>
+    <div class="callout" id="load-c-built" style="left:820px;top:200px">
+      <div class="k">Graph built in Relate</div>
+      <div class="m">519 cells · 1,071 links</div>
+      <div class="s">in 1.82 seconds</div>
+    </div>
+    <div class="chip" id="load-chip-node" style="left:360px;top:120px"><i></i>every cell → a node</div>
+    <div class="chip" id="load-chip-edge" style="left:930px;top:120px"><u></u>every reference → an edge</div>
+    <div class="callout" id="load-c-health" style="left:620px;top:210px">
+      <div class="k">Model health</div>
+      <div class="m">33 / 100 · <span style="color:#fb7185">At risk</span></div>
+    </div>
+    <div class="callout" id="load-c-issues" style="left:620px;top:560px">
+      <div class="k">Found by graph queries</div>
+      <div class="m">13 issues, 6 high severity</div>
+      <div class="s">circular references, formula drift, hidden constants…</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const W = 1920, H = 1080;
+      const cam = (r, o = {}) => {
+        const pad = o.pad || 1.3, max = o.max || 2.6;
+        let s = Math.max(1, Math.min(W / (r.w * pad), H / (r.h * pad), max));
+        let x = W / 2 - s * (r.x + r.w / 2) + (o.dx || 0), y = H / 2 - s * (r.y + r.h / 2) + (o.dy || 0);
+        x = Math.min(0, Math.max(W - W * s, x)); y = Math.min(0, Math.max(H - H * s, y));
+        return { x, y, scale: s };
+      };
+      const move = (r, t, d = 0.9, o = {}) => tl.to("#load-cam", { ...cam(r, o), duration: d, ease: "power2.inOut" }, t);
+      const on = (sel, t, d = 0.3) => tl.to(sel, { opacity: 1, duration: d, ease: "power2.out" }, t);
+      const off = (sel, t, d = 0.2) => tl.to(sel, { opacity: 0, duration: d, ease: "power2.in" }, t);
+      const callIn = (sel, t) => tl.to(sel, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.45, ease: "expo.out" }, t);
+      const callOut = (sel, t) => tl.to(sel, { opacity: 0, filter: "blur(6px)", duration: 0.2, ease: "power2.in" }, t);
+
+      // The app arrives as a small window in the centre and grows into the frame.
+      tl.set("#load-cam", { x: 960 - 0.32 * 960, y: 540 - 0.32 * 540, scale: 0.32 }, 0);
+      tl.set(".callout, .chip", { y: 14 }, 0);
+      tl.set("#load-cursor", { x: 1500, y: 700, scale: 1 }, 0);
+      tl.set("#load-landing", { opacity: 1 }, 0);
+      tl.fromTo("#load-cam", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power2.out" }, 0);
+      on("#load-chap", 0.3);
+
+      // Landing: grow from the small window straight into the hero and the demo button, then click it.
+      tl.to("#load-cam", { ...cam({ x: 560, y: 100, w: 800, h: 420 }), duration: 0.95, ease: "expo.inOut" }, 0.05);
+      on("#load-cursor", 0.45, 0.15);
+      tl.to("#load-cursor", { x: 1225, y: 430, duration: 0.6, ease: "power3.inOut" }, 0.45);
+      tl.to("#load-cursor", { scale: 0.82, duration: 0.06 }, 1.1);
+      tl.to("#load-cursor", { scale: 1, duration: 0.14 }, 1.16);
+      on("#load-building", 1.15, 0.12);
+      off("#load-cursor", 1.9);
+
+      // n06 at 1.2: "...in under two seconds, every cell becomes a node, and every reference becomes an edge."
+      on("#load-loaded", 2.3, 0.3);
+      move({ x: 16, y: 72, w: 267, h: 70 }, 2.2, 0.8);
+      on("#load-spot-file", 2.7);
+      callIn("#load-c-built", 2.6);
+      callOut("#load-c-built", 4.4);
+      off("#load-spot-file", 3.9);
+      move({ x: 343, y: 250, w: 1132, h: 620 }, 3.85, 0.9, { pad: 1.1 });
+      callIn("#load-chip-node", 4.55);
+      callIn("#load-chip-edge", 6.55);
+      callOut(["#load-chip-node", "#load-chip-edge"], 7.9);
+
+      // n07 at 7.9: "Graph queries then score the model's health: 33 out of 100, with 13 issues found."
+      move({ x: 16, y: 161, w: 267, h: 472 }, 8.1, 0.9);
+      on("#load-spot-health", 9.6);
+      callIn("#load-c-health", 10.3);
+      off("#load-spot-health", 11.9);
+      on("#load-spot-issues", 11.95);
+      callIn("#load-c-issues", 12.1);
+      callOut(["#load-c-health", "#load-c-issues"], 14.05);
+      off("#load-spot-issues", 14.05, 0.3);
+      window.__timelines["load"] = tl;
+    })();
+  </script>
+</template>

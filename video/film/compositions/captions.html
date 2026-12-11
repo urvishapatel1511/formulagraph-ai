@@ -1,0 +1,74 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; font-family: Inter, sans-serif; }
+    .cap { position: absolute; left: 0; width: 1920px; bottom: 64px; text-align: center; opacity: 0; visibility: hidden; overflow: visible; }
+    .cap span { display: inline-block; padding: 12px 28px; border-radius: 16px; background: rgba(2, 6, 23, 0.8); color: #f8fafc; font-size: 42px; font-weight: 600; letter-spacing: -0.005em; line-height: 1.2; }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1920" data-height="1080">
+    <div class="cap" id="cap-0"><span>This startup is valued at</span></div>
+    <div class="cap" id="cap-1"><span>$12.5 million.</span></div>
+    <div class="cap" id="cap-2"><span>That number comes from one spreadsheet:</span></div>
+    <div class="cap" id="cap-3"><span>519 cells,</span></div>
+    <div class="cap" id="cap-4"><span>and over a thousand hidden links.</span></div>
+    <div class="cap" id="cap-5"><span>In month 18,</span></div>
+    <div class="cap" id="cap-6"><span>one formula adds costs</span></div>
+    <div class="cap" id="cap-7"><span>instead of subtracting them.</span></div>
+    <div class="cap" id="cap-8"><span>Nobody notices.</span></div>
+    <div class="cap" id="cap-9"><span>Excel shows you one formula</span></div>
+    <div class="cap" id="cap-10"><span>at a time.</span></div>
+    <div class="cap" id="cap-11"><span>But a spreadsheet</span></div>
+    <div class="cap" id="cap-12"><span>is really a graph.</span></div>
+    <div class="cap" id="cap-13"><span>FormulaGraph AI</span></div>
+    <div class="cap" id="cap-14"><span>builds that graph in Relate,</span></div>
+    <div class="cap" id="cap-15"><span>Neo4j's embedded graph database.</span></div>
+    <div class="cap" id="cap-16"><span>Load the model,</span></div>
+    <div class="cap" id="cap-17"><span>and in under two seconds,</span></div>
+    <div class="cap" id="cap-18"><span>every cell becomes a node,</span></div>
+    <div class="cap" id="cap-19"><span>and every reference becomes an edge.</span></div>
+    <div class="cap" id="cap-20"><span>Graph queries then</span></div>
+    <div class="cap" id="cap-21"><span>score the model's health:</span></div>
+    <div class="cap" id="cap-22"><span>33 out of 100,</span></div>
+    <div class="cap" id="cap-23"><span>with 13 issues found.</span></div>
+    <div class="cap" id="cap-24"><span>Here is that bug.</span></div>
+    <div class="cap" id="cap-25"><span>Gross Profit in month 18</span></div>
+    <div class="cap" id="cap-26"><span>adds instead of subtracts,</span></div>
+    <div class="cap" id="cap-27"><span>and it contaminates</span></div>
+    <div class="cap" id="cap-28"><span>21 cells downstream.</span></div>
+    <div class="cap" id="cap-29"><span>Now ask:</span></div>
+    <div class="cap" id="cap-30"><span>why is valuation $12.5 million?</span></div>
+    <div class="cap" id="cap-31"><span>The analyst walks the graph upstream,</span></div>
+    <div class="cap" id="cap-32"><span>from growth, to revenue,</span></div>
+    <div class="cap" id="cap-33"><span>profit, cash flow, and valuation.</span></div>
+    <div class="cap" id="cap-34"><span>Then it ranks every input.</span></div>
+    <div class="cap" id="cap-35"><span>10% more growth</span></div>
+    <div class="cap" id="cap-36"><span>means 41% more value.</span></div>
+    <div class="cap" id="cap-37"><span>What if growth drops to 6%?</span></div>
+    <div class="cap" id="cap-38"><span>It walks downstream,</span></div>
+    <div class="cap" id="cap-39"><span>recalculates 415 cells,</span></div>
+    <div class="cap" id="cap-40"><span>and enterprise value</span></div>
+    <div class="cap" id="cap-41"><span>falls 79%.</span></div>
+    <div class="cap" id="cap-42"><span>Nothing is guessed.</span></div>
+    <div class="cap" id="cap-43"><span>Every answer shows the exact Cypher</span></div>
+    <div class="cap" id="cap-44"><span>it ran in Relate,</span></div>
+    <div class="cap" id="cap-45"><span>and you can query the graph yourself.</span></div>
+    <div class="cap" id="cap-46"><span>Under the hood:</span></div>
+    <div class="cap" id="cap-47"><span>parse the workbook,</span></div>
+    <div class="cap" id="cap-48"><span>store it as a graph in Relate,</span></div>
+    <div class="cap" id="cap-49"><span>and answer every question</span></div>
+    <div class="cap" id="cap-50"><span>with a Cypher traversal.</span></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const G = [[0.65,2.042],[2.062,4.288],[4.85,6.888],[6.962,8.68],[8.7,10.712],[11.25,12.467],[12.487,13.793],[13.813,15.468],[15.488,16.9],[17.95,19.493],[19.513,20.405],[20.425,21.255],[21.275,22.725],[23.95,25.142],[25.162,26.855],[26.875,29.663],[31.65,32.68],[32.7,34.18],[34.2,35.73],[35.75,37.737],[38.35,39.268],[39.288,40.792],[40.812,42.368],[42.388,44.113],[45.15,46.305],[46.325,47.918],[47.938,49.543],[49.563,50.405],[50.425,52.05],[53.45,54.512],[54.538,57.142],[57.162,59.205],[59.225,60.93],[60.95,63.825],[64.35,65.955],[65.975,67.292],[67.312,69.55],[70.65,72.855],[72.875,74.18],[74.2,76.73],[76.75,77.817],[77.837,79.675],[80.75,82.017],[82.037,84.043],[84.063,85.275],[85.338,87.413],[88.35,89.4],[89.45,90.668],[90.688,92.487],[92.575,93.767],[93.787,95.337]];
+      G.forEach(([s, e], i) => {
+        const el = "#cap-" + i;
+        tl.set(el, { visibility: "visible" }, s);
+        tl.to(el, { opacity: 1, duration: 0.12, ease: "power2.out" }, s);
+        tl.to(el, { opacity: 0, duration: 0.1, ease: "power2.in" }, e - 0.1);
+        tl.set(el, { opacity: 0, visibility: "hidden" }, e);
+      });
+      window.__timelines["captions"] = tl;
+    })();
+  </script>
+</template>

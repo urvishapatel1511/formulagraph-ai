@@ -1,0 +1,96 @@
+[
+  {
+    "id": "problem",
+    "page": "story:problem",
+    "say": "A startup is valued at 12.5 million dollars. That number comes from one spreadsheet, with 519 cells and over a thousand hidden links between them. Somewhere inside, one formula adds costs instead of subtracting them. Nobody notices.",
+    "actions": []
+  },
+  {
+    "id": "insight",
+    "page": "story:insight",
+    "say": "Excel can only trace one formula at a time. But a spreadsheet isn't a list of cells. It's a graph.",
+    "actions": []
+  },
+  {
+    "id": "solution",
+    "page": "story:solution",
+    "say": "FormulaGraph AI turns any workbook into a dependency graph in Relate, Neo4j's embedded graph database. So you can explain any number, test any change, and catch hidden errors.",
+    "actions": []
+  },
+  {
+    "id": "load",
+    "page": "app",
+    "chapter": "1 · Upload a model",
+    "say": "Here's a real valuation model. In about a second, every cell becomes a node, every formula reference becomes an edge, and the model gets a health score.",
+    "actions": [ { "at": 1.0, "click": "Try the demo model" } ],
+    "camera": [
+      { "at": 0, "x": 0, "y": 0, "w": 1920 },
+      { "at": 4.0, "x": 300, "y": 60, "w": 1220 },
+      { "at": 7.0, "x": 0, "y": 56, "w": 820 }
+    ]
+  },
+  {
+    "id": "risk",
+    "page": null,
+    "chapter": "2 · Find hidden errors",
+    "say": "Graph queries find what people miss: four circular references, hidden constants, and that copy-paste error in month eighteen, with every cell it contaminates.",
+    "actions": [ { "at": 0.6, "click": "Formula drift" }, { "at": 3.0, "click": "Formula drift in" } ],
+    "camera": [
+      { "at": 0, "x": 0, "y": 160, "w": 820 },
+      { "at": 4.2, "x": 300, "y": 60, "w": 1220 },
+      { "at": 7.2, "x": 1100, "y": 56, "w": 820 }
+    ]
+  },
+  {
+    "id": "why",
+    "page": null,
+    "chapter": "3 · Explain any number",
+    "say": "Now ask: why is valuation 12.5 million? The analyst walks the graph upstream, from revenue growth to revenue, profit, cash flow and valuation, and ranks every input. Ten percent more growth means forty-one percent more value.",
+    "actions": [ { "at": 0.3, "click": "AI Analyst", "exact": true }, { "at": 1.2, "click": "Why is valuation $12M?" } ],
+    "camera": [
+      { "at": 0, "x": 1100, "y": 56, "w": 820 },
+      { "at": 2.4, "x": 300, "y": 110, "w": 1220 },
+      { "at": 9.5, "x": 1100, "y": 56, "w": 820 }
+    ]
+  },
+  {
+    "id": "whatif",
+    "page": null,
+    "chapter": "4 · Test any change",
+    "say": "What if growth drops to six percent? It walks downstream, recalculates the 415 cells affected, and enterprise value falls 79 percent.",
+    "actions": [ { "at": 0.5, "click": "What happens if Monthly Revenue Growth drops to 6%?" } ],
+    "camera": [
+      { "at": 0, "x": 1100, "y": 400, "w": 820 },
+      { "at": 1.6, "x": 300, "y": 110, "w": 1220 },
+      { "at": 6.0, "x": 1100, "y": 56, "w": 820 }
+    ]
+  },
+  {
+    "id": "cypher",
+    "page": null,
+    "chapter": "5 · Nothing is guessed",
+    "say": "Nothing is guessed. Every answer shows the exact Cypher it ran in Relate, and you can query the graph yourself.",
+    "actions": [
+      { "at": 0.5, "click": "Cypher run in Relate", "last": true },
+      { "at": 3.2, "click": "Cypher", "exact": true },
+      { "at": 4.2, "click": "Shortest path input" },
+      { "at": 5.0, "click": "Run (Ctrl+Enter)" }
+    ],
+    "camera": [
+      { "at": 0, "x": 1100, "y": 300, "w": 820 },
+      { "at": 3.2, "x": 1100, "y": 56, "w": 820 }
+    ]
+  },
+  {
+    "id": "how",
+    "page": "story:how",
+    "say": "Under the hood, the workbook is parsed into cells and formulas, stored as a graph in Relate, and every question becomes a Cypher traversal.",
+    "actions": []
+  },
+  {
+    "id": "outro",
+    "page": "story:outro",
+    "say": "FormulaGraph AI. See the hidden graph inside every spreadsheet. Context, connected.",
+    "actions": []
+  }
+]

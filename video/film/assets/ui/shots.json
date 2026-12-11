@@ -1,0 +1,399 @@
+{
+  "landing": {
+    "src": "assets/ui/landing.png",
+    "rects": {
+      "hero": {
+        "x": 576,
+        "y": 161,
+        "w": 768,
+        "h": 130
+      },
+      "badge": {
+        "x": 782,
+        "y": 113,
+        "w": 357,
+        "h": 28
+      },
+      "drop": {
+        "x": 576,
+        "y": 400,
+        "w": 545,
+        "h": 88
+      },
+      "demo": {
+        "x": 1137,
+        "y": 400,
+        "w": 207,
+        "h": 88
+      },
+      "steps": {
+        "x": 448,
+        "y": 56,
+        "w": 1024,
+        "h": 766
+      }
+    },
+    "click": {
+      "x": 1137,
+      "y": 400,
+      "w": 207,
+      "h": 88
+    }
+  },
+  "building": {
+    "src": "assets/ui/building.png",
+    "rects": {
+      "drop": null,
+      "demo": null
+    }
+  },
+  "loaded": {
+    "src": "assets/ui/loaded.png",
+    "rects": {
+      "file": {
+        "x": 16,
+        "y": 72,
+        "w": 267,
+        "h": 69
+      },
+      "built": {
+        "x": 16,
+        "y": 117,
+        "w": 267,
+        "h": 25
+      },
+      "health": {
+        "x": 16,
+        "y": 161,
+        "w": 267,
+        "h": 155
+      },
+      "issues": {
+        "x": 16,
+        "y": 336,
+        "w": 267,
+        "h": 297
+      },
+      "kpis": {
+        "x": 16,
+        "y": 653,
+        "w": 267,
+        "h": 265
+      },
+      "graph": {
+        "x": 300,
+        "y": 56,
+        "w": 1220,
+        "h": 1024
+      },
+      "toolbar": {
+        "x": 312,
+        "y": 68,
+        "w": 347,
+        "h": 44
+      },
+      "right": {
+        "x": 1520,
+        "y": 56,
+        "w": 400,
+        "h": 1024
+      }
+    },
+    "clickDrift": {
+      "x": 16,
+      "y": 440,
+      "w": 267,
+      "h": 36
+    }
+  },
+  "drift_open": {
+    "src": "assets/ui/drift_open.png",
+    "rects": {
+      "issues": {
+        "x": 16,
+        "y": 336,
+        "w": 267,
+        "h": 487
+      },
+      "card": {
+        "x": 24,
+        "y": 475,
+        "w": 251,
+        "h": 182
+      }
+    },
+    "clickCard": {
+      "x": 24,
+      "y": 475,
+      "w": 251,
+      "h": 182
+    }
+  },
+  "drift": {
+    "src": "assets/ui/drift.png",
+    "rects": {
+      "issues": {
+        "x": 16,
+        "y": 336,
+        "w": 267,
+        "h": 487
+      },
+      "card": {
+        "x": 24,
+        "y": 475,
+        "w": 251,
+        "h": 182
+      },
+      "graph": {
+        "x": 300,
+        "y": 56,
+        "w": 1220,
+        "h": 1024
+      },
+      "toolbar": {
+        "x": 312,
+        "y": 68,
+        "w": 661,
+        "h": 44
+      },
+      "right": {
+        "x": 1520,
+        "y": 56,
+        "w": 400,
+        "h": 1024
+      }
+    },
+    "text": "Formula drift in Gross Profit [M18] (P&L!S5)\n=S3+S4 breaks the pattern used by its neighbours along the row (35 cells). Expected =S3-S4.\nReplace with =S3-S4 if this was a copy-paste mistake.\nAffects 21 cells\nShow on graph →",
+    "inspector": "AI Analyst\nInspector\nCypher\nKPI\nP&L!S5\nGross Profit [M18]\n498.2K\ncomputed\n=S3+S4\n25\ncells it depends on\n21\ncells it affects\nWHAT IF THIS WERE…\nRecalculate\nAccepts 10%, 150k, 1.2m or a plain number\nISSUES ON THIS CELL\n1\nFormula drift in Gross Profit [M18] (P&L!S5)\n=S3+S4 breaks the pattern used by its neighbours along the row (35 cells). Expected =S3-S4.\n→ Replace with =S3-S4 if this was a copy-paste mistake.\nDEPENDS ON\n2\nRevenue [M18] P&L!S3\n408.4K\nCOGS [M18] P&L!S4\n89.8K\nFEEDS INTO\n1\nEBITDA [M18] P&L!S11\n246.4K\nCELLS IN THIS ROW\n36\nB5\nC5\nD5\nE5\nF5\nG5\nH5\nI5\nJ5\nK5\nL5\nM5\nN5\nO5\nP5\nQ5\nR5\nS5\nT5\nU5\nV5\nW5\nX5\nY5\nZ5\nAA5\nAB5\nAC5\nAD5\nAE5\nAF5\nAG5\nAH5\nAI5\nAJ5\nAK5\nCypher run in Relate (6)",
+    "clickTab": {
+      "x": 1527,
+      "y": 62,
+      "w": 126,
+      "h": 34
+    }
+  },
+  "analyst": {
+    "src": "assets/ui/analyst.png",
+    "rects": {
+      "right": {
+        "x": 1520,
+        "y": 56,
+        "w": 400,
+        "h": 1024
+      },
+      "why": {
+        "x": 1537,
+        "y": 226,
+        "w": 367,
+        "h": 62
+      },
+      "whatif": {
+        "x": 1537,
+        "y": 296,
+        "w": 367,
+        "h": 82
+      }
+    },
+    "clickWhy": {
+      "x": 1537,
+      "y": 226,
+      "w": 367,
+      "h": 62
+    }
+  },
+  "why_busy": {
+    "src": "assets/ui/why_busy.png",
+    "rects": {
+      "right": {
+        "x": 1520,
+        "y": 56,
+        "w": 400,
+        "h": 1024
+      }
+    }
+  },
+  "why": {
+    "src": "assets/ui/why.png",
+    "rects": {
+      "right": {
+        "x": 1520,
+        "y": 56,
+        "w": 400,
+        "h": 1024
+      },
+      "question": {
+        "x": 1730,
+        "y": 115,
+        "w": 174,
+        "h": 36
+      },
+      "card": {
+        "x": 1537,
+        "y": 159,
+        "w": 367,
+        "h": 1190
+      },
+      "chain": {
+        "x": 1552,
+        "y": 201,
+        "w": 337,
+        "h": 593
+      },
+      "graph": {
+        "x": 300,
+        "y": 56,
+        "w": 1220,
+        "h": 1024
+      },
+      "toolbar": {
+        "x": 312,
+        "y": 68,
+        "w": 540,
+        "h": 44
+      }
+    },
+    "text": "ROOT CAUSE · UPSTREAM TRAVERSAL\nDEPENDENCY CHAIN\nMonthly Revenue Growth\nAssumptions!B4\n8.0%\nMRR\nRevenue!AK3\n1.27M\nRevenue\nP&L!AK3 · via 2 cells\n1.27M\nGross Profit\nP&L!AK5\n989.6K\nEBITDA\nP&L!AK11\n482.9K\nAnnual EBITDA\nDCF!D4\n$3.66M\nFree Cash Flow\nDCF!D8\n$2.72M\nTerminal Value\nDCF!B12\n$14.73M\nPV of Terminal Value\nDCF!B13\n$8.11M\nEnterprise Value\nDCF!B14\n$10.14M\nEquity Value\nDCF!B15\n$11.20M\nValuation\nDCF!B16\n$12.55M\n\nValuation (DCF!B16) = $12.55M, computed from 436 upstream cells across 5 sheets.\n\nFormula =B15*1.12 combines: Equity Value ($11.20M), 1.12 ($1.12).\n\nMost sensitive inputs (effect of +10% on Valuation):\n\nMonthly Revenue Growth (Assumptions!B4, 8.0%) → +$5.21M (+41.5%)\nGross Margin (Assumptions!B5, 78.0%) → +$2.94M (+23.4%)\nStarting MRR (Assumptions!B3, 140.0K) → +$2.24M (+17.9%)\nDiscount Rate (Assumptions!B12, 22.0%) → -$1.48M (-11.8%)\n\nThis number depends on 11 flagged risk(s):\n\n[high] Circular reference: DCF!B5 … DCF!B6 (2 cells)\n[high] Circular reference: DCF!C5 … DCF!C6 (2 cells)\n[high] Circular reference: DCF!D5 … DCF!D6 (2 cells)\n[high] Formula drift in Gross Profit [M18] (P&L!S5)\nCypher run in Relate (5)\n350 of 437 cells"
+  },
+  "why_more": {
+    "src": "assets/ui/why_more.png",
+    "rects": {
+      "right": {
+        "x": 1520,
+        "y": 56,
+        "w": 400,
+        "h": 1024
+      },
+      "card": {
+        "x": 1537,
+        "y": -171,
+        "w": 367,
+        "h": 1190
+      },
+      "sens": {
+        "x": 1552,
+        "y": 568,
+        "w": 337,
+        "h": 21
+      }
+    },
+    "clickWhatif": {
+      "x": 1595,
+      "y": 984,
+      "w": 313,
+      "h": 27
+    }
+  },
+  "whatif": {
+    "src": "assets/ui/whatif.png",
+    "rects": {
+      "right": {
+        "x": 1520,
+        "y": 56,
+        "w": 400,
+        "h": 1024
+      },
+      "question": {
+        "x": 1592,
+        "y": 115,
+        "w": 312,
+        "h": 55
+      },
+      "card": {
+        "x": 1537,
+        "y": 178,
+        "w": 367,
+        "h": 1004
+      },
+      "graph": {
+        "x": 300,
+        "y": 56,
+        "w": 1220,
+        "h": 1024
+      },
+      "toolbar": {
+        "x": 312,
+        "y": 68,
+        "w": 654,
+        "h": 44
+      }
+    },
+    "text": "IMPACT · DOWNSTREAM TRAVERSAL\nDEPENDENCY CHAIN\nMonthly Revenue Growth\nAssumptions!B4\n8.0%\nMRR\nRevenue!AK3\n1.27M\nRevenue\nP&L!AK3 · via 2 cells\n1.27M\nGross Profit\nP&L!AK5\n989.6K\nEBITDA\nP&L!AK11\n482.9K\nAnnual EBITDA\nDCF!D4\n$3.66M\nFree Cash Flow\nDCF!D8\n$2.72M\nTerminal Value\nDCF!B12\n$14.73M\nPV of Terminal Value\nDCF!B13\n$8.11M\nEnterprise Value\nDCF!B14\n$10.14M\nEquity Value\nDCF!B15\n$11.20M\nValuation\nSummary!B3 · via 2 cells\n$12.55M\n\nChanging Monthly Revenue Growth (Assumptions!B4, now 8.0%) affects 415 cells on 4 sheet(s): DCF, P&L, Revenue, Summary.\n\n17 KPI line items are downstream.\n\nIf it is set to 6% (6.0%):\n\nEnterprise Value: $10.14M → $2.09M (-79.4%)\nPV of FCF [Year 3]: $1.50M → $340.5K (-77.2%)\nFree Cash Flow [Year 3]: $2.72M → $618.3K (-77.2%)\nYear 3 EBITDA: $3.66M → $879.0K (-76.0%)\nAnnual EBITDA [Year 3]: $3.66M → $879.0K (-76.0%)\nNet Income [M36]: 362.1K → 94.5K (-73.9%)\nCypher run in Relate (6)\n350 of 416 cells",
+    "clickCypher": {
+      "x": 1552,
+      "y": 954,
+      "w": 163,
+      "h": 17
+    }
+  },
+  "whatif_cypher": {
+    "src": "assets/ui/whatif_cypher.png",
+    "rects": {
+      "right": {
+        "x": 1520,
+        "y": 56,
+        "w": 400,
+        "h": 1024
+      },
+      "card": {
+        "x": 1537,
+        "y": -556,
+        "w": 367,
+        "h": 2323
+      },
+      "pre": {
+        "x": 1561,
+        "y": 469,
+        "w": 244,
+        "h": 136
+      },
+      "pres": {
+        "x": 1552,
+        "y": 441,
+        "w": 262,
+        "h": 1311
+      }
+    }
+  },
+  "console_click": {
+    "x": 1533,
+    "y": 418,
+    "w": 118,
+    "h": 30
+  },
+  "console": {
+    "src": "assets/ui/console.png",
+    "rects": {
+      "right": {
+        "x": 1520,
+        "y": 56,
+        "w": 400,
+        "h": 1024
+      },
+      "editor": {
+        "x": 1533,
+        "y": 266,
+        "w": 375,
+        "h": 144
+      },
+      "table": {
+        "x": 1534,
+        "y": 457,
+        "w": 373,
+        "h": 50
+      },
+      "run": {
+        "x": 1533,
+        "y": 418,
+        "w": 118,
+        "h": 30
+      },
+      "examples": {
+        "x": 1533,
+        "y": 156,
+        "w": 375,
+        "h": 102
+      }
+    },
+    "text": "path\n[\"Assumptions!B4\",\"Revenue!AK3\",\"Revenue!AK4\",\"P&L!AK3\",\"P&L!AK5\",\"P&L!AK11\",\"DCF!D4\",\"DCF!D6\",\"DCF!B15\",\"DCF!B16\"]"
+  }
+}

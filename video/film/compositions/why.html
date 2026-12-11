@@ -1,0 +1,116 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: Inter, sans-serif; color: #f8fafc; background: #020617; }
+    #why-cam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+    .shot { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; opacity: 0; }
+    .spot { position: absolute; border-radius: 14px; box-shadow: 0 0 0 4000px rgba(2, 6, 23, 0.74), 0 0 0 2px rgba(103, 232, 249, 0.9), 0 0 24px rgba(34, 211, 238, 0.5); opacity: 0; }
+    .cursor { position: absolute; left: 0; top: 0; width: 26px; height: 32px; opacity: 0; filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6)); }
+    .callout { position: absolute; padding: 24px 32px; border-radius: 20px; background: rgba(8, 15, 32, 0.92); border: 1px solid rgba(103, 232, 249, 0.35); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55); opacity: 0; filter: blur(8px); }
+    .callout .k { font-size: 28px; letter-spacing: 0.1em; text-transform: uppercase; color: #67e8f9; font-weight: 700; margin-bottom: 10px; }
+    .callout .m { font-size: 46px; font-weight: 800; line-height: 1.12; letter-spacing: -0.015em; }
+    .callout .s { font-size: 29px; color: #94a3b8; margin-top: 10px; }
+    .chap { position: absolute; left: 56px; top: 44px; padding: 10px 22px; border-radius: 999px; background: rgba(8, 47, 73, 0.92); border: 1px solid rgba(103, 232, 249, 0.5); font-size: 28px; font-weight: 700; color: #ecfeff; }
+    .chap b { color: #67e8f9; margin-right: 10px; }
+    .ring { position: absolute; width: 40px; height: 40px; border-radius: 50%; border: 3px solid #67e8f9; box-shadow: 0 0 18px rgba(34, 211, 238, 0.8); opacity: 0; }
+    .ring.amber { border-color: #fcd34d; box-shadow: 0 0 18px rgba(251, 191, 36, 0.8); }
+    #why-pulse { position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; border-radius: 50%; background: #ecfeff; box-shadow: 0 0 16px 6px rgba(34, 211, 238, 0.9); opacity: 0; }
+    .lbl { position: absolute; padding: 6px 14px; border-radius: 10px; background: rgba(8, 15, 32, 0.9); border: 1px solid rgba(103, 232, 249, 0.4); font-size: 19px; font-weight: 700; color: #ecfeff; opacity: 0; white-space: nowrap; }
+  </style>
+  <div id="root" data-composition-id="why" data-width="1920" data-height="1080">
+    <div id="why-cam" data-layout-allow-overflow>
+      <img class="shot" id="why-prev" src="assets/ui/drift.png" alt="" />
+      <img class="shot" id="why-analyst" src="assets/ui/analyst.png" alt="" />
+      <img class="shot" id="why-busy" src="assets/ui/why_busy.png" alt="" />
+      <img class="shot" id="why-answer" src="assets/ui/why.png" alt="" />
+      <img class="shot" id="why-more" src="assets/ui/why_more.png" alt="" />
+      <div class="ring amber" id="why-r1" style="left:407px;top:515px"></div>
+      <div class="ring" id="why-r2" style="left:536px;top:515px"></div>
+      <div class="ring" id="why-r3" style="left:729px;top:480px"></div>
+      <div class="ring" id="why-r4" style="left:1098px;top:552px"></div>
+      <div class="ring" id="why-r5" style="left:1392px;top:530px"></div>
+      <div class="lbl" id="why-l1" style="left:372px;top:600px">8.0% growth</div>
+      <div class="lbl" id="why-l5" style="left:1360px;top:590px">$12.55M</div>
+      <div id="why-pulse"></div>
+      <div class="spot" id="why-spot-list" style="left:1546px;top:572px;width:350px;height:210px"></div>
+      <div class="spot" id="why-spot-top" style="left:1546px;top:600px;width:350px;height:42px"></div>
+      <svg class="cursor" id="why-cursor" viewBox="0 0 26 32"><path d="M2 2 L2 26 L8.5 20 L13 30 L17 28 L12.5 18.5 L21 18.5 Z" fill="#fff" stroke="#0f172a" stroke-width="2" stroke-linejoin="round" /></svg>
+    </div>
+    <div class="chap"><b>03</b>Explain any number</div>
+    <div class="callout" id="why-c-path" style="left:560px;top:150px">
+      <div class="k">Root cause · upstream traversal</div>
+      <div class="m">Valuation $12.55M ← 436 upstream cells</div>
+    </div>
+    <div class="callout" id="why-c-rank" style="left:110px;top:330px">
+      <div class="k">Sensitivity · +10% on each input</div>
+      <div class="m">Growth +10% → Valuation <span style="color:#6ee7b7">+41.5%</span></div>
+      <div class="s">+$5.21M, the biggest driver of the number</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const W = 1920, H = 1080;
+      const cam = (r, o = {}) => {
+        const pad = o.pad || 1.3, max = o.max || 2.6;
+        let s = Math.max(1, Math.min(W / (r.w * pad), H / (r.h * pad), max));
+        let x = W / 2 - s * (r.x + r.w / 2) + (o.dx || 0), y = H / 2 - s * (r.y + r.h / 2) + (o.dy || 0);
+        x = Math.min(0, Math.max(W - W * s, x)); y = Math.min(0, Math.max(H - H * s, y));
+        return { x, y, scale: s };
+      };
+      const move = (r, t, d = 0.9, o = {}) => tl.to("#why-cam", { ...cam(r, o), duration: d, ease: "power2.inOut" }, t);
+      const on = (sel, t, d = 0.3) => tl.to(sel, { opacity: 1, duration: d, ease: "power2.out" }, t);
+      const off = (sel, t, d = 0.2) => tl.to(sel, { opacity: 0, duration: d, ease: "power2.in" }, t);
+      const callIn = (sel, t) => tl.to(sel, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.45, ease: "expo.out" }, t);
+      const callOut = (sel, t) => tl.to(sel, { opacity: 0, filter: "blur(6px)", duration: 0.2, ease: "power2.in" }, t);
+      const press = (t) => { tl.to("#why-cursor", { scale: 0.82, duration: 0.06 }, t); tl.to("#why-cursor", { scale: 1, duration: 0.14 }, t + 0.06); };
+
+      // Continues from the Inspector framing at the end of "drift".
+      tl.set("#why-cam", cam({ x: 1537, y: 150, w: 367, h: 470 }, { max: 2.2 }), 0);
+      tl.set(".callout", { y: 14 }, 0);
+      tl.set(".ring", { scale: 0.5 }, 0);
+      tl.set("#why-prev", { opacity: 1 }, 0);
+      tl.set("#why-cursor", { x: 1760, y: 300, scale: 1 }, 0);
+      tl.set("#why-pulse", { x: 427, y: 535 }, 0);
+      move({ x: 1520, y: 56, w: 400, h: 320 }, 0, 0.55, { max: 2.4 });
+      // Click the AI Analyst tab, then the question.
+      on("#why-cursor", 0.0, 0.12);
+      tl.to("#why-cursor", { x: 1585, y: 74, duration: 0.25, ease: "power3.inOut" }, 0.0);
+      press(0.27);
+      on("#why-analyst", 0.3, 0.12);
+      tl.to("#why-cursor", { x: 1700, y: 250, duration: 0.45, ease: "power3.inOut" }, 0.45);
+      press(0.93);
+      on("#why-busy", 0.98, 0.12);
+      off("#why-cursor", 1.3, 0.1);
+
+      // n09 at 0.6: "...why is valuation twelve and a half million?"
+      on("#why-answer", 2.1, 0.3);
+      move({ x: 1537, y: 100, w: 367, h: 330 }, 1.9, 0.6, { max: 2.4 });
+      // "The analyst walks the graph upstream..."
+      move({ x: 400, y: 470, w: 1040, h: 200 }, 3.4, 1.0, { pad: 1.15 });
+      callIn("#why-c-path", 4.3);
+      // "...from growth, to revenue, profit, cash flow, and valuation."
+      const ringIn = (sel, t) => tl.to(sel, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.7)" }, t);
+      on("#why-pulse", 6.5, 0.15);
+      ringIn("#why-r1", 6.55); on("#why-l1", 6.7);
+      const path = [[492, 535], [556, 535], [622, 535], [749, 500], [811, 539], [872, 539], [1118, 572], [1178, 595], [1237, 637], [1295, 594], [1354, 550], [1412, 550]];
+      const times = [6.95, 7.45, 7.7, 8.1, 8.3, 8.5, 8.95, 9.15, 9.35, 9.55, 9.75, 9.95];
+      let prev = 6.6;
+      path.forEach(([x, y], i) => { tl.to("#why-pulse", { x, y, duration: times[i] - prev, ease: "none" }, prev); prev = times[i]; });
+      ringIn("#why-r2", 7.45); ringIn("#why-r3", 8.1); ringIn("#why-r4", 8.95); ringIn("#why-r5", 9.95);
+      on("#why-l5", 10.05);
+      callOut("#why-c-path", 10.8);
+
+      // n10 at 11.5: "Then it ranks every input. Ten percent more growth means forty-one percent more value."
+      on("#why-more", 11.0, 0.3);
+      tl.to(".ring, .lbl, #why-pulse", { opacity: 0, duration: 0.2 }, 11.0);
+      move({ x: 1552, y: 560, w: 338, h: 240 }, 10.9, 0.9, { max: 2.4 });
+      on("#why-spot-list", 11.9);
+      off("#why-spot-list", 13.1);
+      on("#why-spot-top", 13.15);
+      callIn("#why-c-rank", 14.1);
+      callOut("#why-c-rank", 17.05);
+      off("#why-spot-top", 17.05, 0.3);
+      window.__timelines["why"] = tl;
+    })();
+  </script>
+</template>
